@@ -40,6 +40,7 @@ from engine.bands import BandSearchSpec, finalize, level_offset, run_band, turno
 from engine.metrics import effective_n_types
 from engine.data import _load_and_filter, align_on_common_dates, load_type_map, preload_returns
 from engine.objective import EvalSpec
+from engine.runinfo import write_status
 from engine.search import load_search_space
 from engine.worlds import World, build_worlds, resample_history
 
@@ -86,7 +87,10 @@ def main(argv=None):
     args = parse_args(argv)
     out_dir = os.path.join(cfg.RESULTS_DIR, "bands", args.name)
     os.makedirs(out_dir, exist_ok=True)
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
+    logging.basicConfig(
+        level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S",
+        handlers=[logging.StreamHandler(), logging.FileHandler(os.path.join(out_dir, "band_search.log"))],
+    )
     for noisy in ("bootstrap.data", "bootstrap.search", "bootstrap.simulation"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
 
@@ -123,6 +127,17 @@ def main(argv=None):
                             per_band=args.per_band, min_turnover=args.min_turnover, risk=args.risk)
     edges = np.round(np.arange(args.band_min, args.band_max + 1e-9, args.band_step), 6)
     bands = [(float(a), float(b)) for a, b in zip(edges[:-1], edges[1:])]
+    window = [f"{months[0][0]}-{months[0][1]:02d}", f"{months[-1][0]}-{months[-1][1]:02d}"]
+    with open(os.path.join(out_dir, "config.json"), "w", encoding="utf-8") as f:
+        json.dump({"tickers": tickers, "lo": lo.tolist(), "hi": hi.tolist(), "window": window,
+                   "bands": bands, "per_band": args.per_band, "min_turnover": args.min_turnover,
+                   "risk": args.risk, "horizon": args.horizon, "block": args.block,
+                   "n_sim": args.n_sim, "n_sim_final": args.n_sim_final,
+                   "population": args.population, "generations": args.generations,
+                   "resampled": args.resampled, "history_block": args.history_block,
+                   "current": args.current, "seed": args.seed}, f, indent=1)
+    write_status(out_dir, kind="bands", name=args.name, pid=os.getpid(), state="running",
+                 status="ricerca nelle fasce", started=time.time(), bands_total=len(bands))
     log.info("[BANDS] universe=%s window=%s→%s (%d months) bands=%s per_band=%d risk=%s caps=%s",
              tickers, months[0], months[-1], len(months), bands, args.per_band, args.risk, args.cap)
 
@@ -140,14 +155,23 @@ def main(argv=None):
                  rng_seed=args.seed * 1000 + i, seed=screen_seed, extra=feasible_lib)
             for i, b in enumerate(bands)]
     n_workers = min(len(jobs), cpu_count() if args.workers == -1 else max(1, args.workers))
-    with Pool(n_workers) as pool:
-        results = pool.map(run_band, jobs)
+    results = [None] * len(jobs)
+    try:
+        with Pool(n_workers) as pool:
+            for i, res in enumerate(pool.imap(run_band, jobs)):
+                results[i] = res
+                write_status(out_dir, bands_done=i + 1,
+                             status=f"fasce completate: {i + 1}/{len(jobs)}")
+    except KeyboardInterrupt:
+        write_status(out_dir, state="finished", status="interrotto (Ctrl-C)", ended=time.time())
+        raise
     # report bands in final units
     for b, res in zip(bands, results):
         for p in res:
             p.band = b
     props = [p for res in results for p in res]
     log.info("[BANDS] %d proposals in %.0fs; final measurements...", len(props), time.time() - t0)
+    write_status(out_dir, status="misure finali")
 
     W = np.array([p.weights for p in props] + ([current] if current is not None else []))
     rng = np.random.default_rng(args.seed + 99)
@@ -244,6 +268,7 @@ def main(argv=None):
         tmp = LIBRARY_FILE + ".tmp"
         json.dump(lib, open(tmp, "w", encoding="utf-8"), indent=2)
         os.replace(tmp, LIBRARY_FILE)
+    write_status(out_dir, state="finished", status="completata", ended=time.time())
     log.info("[BANDS] done in %.0fs → %s", time.time() - t0, os.path.join(out_dir, "report.md"))
 
 

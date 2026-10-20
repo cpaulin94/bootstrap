@@ -68,6 +68,8 @@ def run_iteration(b: int) -> dict:
         "ce": {w: [float(res.best_eval.ce[k, g, g]) for g in range(len(res.gammas))]
                for k, w in enumerate(res.best_eval.world_names)},
         "elapsed": time.perf_counter() - t0,
+        "trace": res.trace,
+        "n_finalists": res.n_finalists,
     }
 
 

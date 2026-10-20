@@ -17,7 +17,7 @@ picked, like a successive-halving / racing step.
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 
@@ -45,6 +45,11 @@ class OptimResult:
     best_weights: np.ndarray      # (n_gammas, A)
     best_eval: Evaluation         # final-fidelity evaluation of best_weights (column g = gamma g)
     n_evaluated: int
+    # One entry per generation: best screening score per gamma so far, and
+    # how many distinct candidates were scored. Lets a viewer show the
+    # search converging inside one iteration (it is not used for decisions).
+    trace: list[dict] = field(default_factory=list)
+    n_finalists: int = 0
 
 
 def _dedupe(W: np.ndarray, decimals: int = 6) -> np.ndarray:
@@ -81,6 +86,7 @@ def optimize_robust(
 
     archive_W = np.empty((0, pop.shape[1]))
     archive_S = np.empty((n_g, 0))
+    trace: list[dict] = []
     for gen in range(search.generations):
         pop = _dedupe(pop)
         ev = evaluate(pop, worlds, spec, screen_seed)
@@ -92,6 +98,8 @@ def optimize_robust(
         elites = archive_W[elite_idx]
         # Keep the archive bounded to what can still matter.
         archive_W, archive_S = elites, archive_S[:, elite_idx]
+        trace.append({"gen": gen, "n": int(len(pop)),
+                      "best": [float(x) for x in archive_S.max(axis=1)]})
         log.debug("[OPT] gen %d: pop=%d best=%s", gen, len(pop),
                   np.round(archive_S.max(axis=1), 5))
         if gen == search.generations - 1:
@@ -122,4 +130,5 @@ def optimize_robust(
     best = np.array([int(np.argmax(ev_f.score[g])) for g in range(n_g)])
     best_eval = ev_f.subset(best)
     return OptimResult(tuple(spec.gammas), finalists[best], best_eval,
-                       n_evaluated=search.population * search.generations)
+                       n_evaluated=search.population * search.generations, trace=trace,
+                       n_finalists=int(len(finalists)))

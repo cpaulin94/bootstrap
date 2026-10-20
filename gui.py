@@ -9,6 +9,8 @@ into a multi-panel interface with four sections:
   2. Portfolio Space Explorer (multi-bootstrap)
   3. Single Bootstrap Analysis
   4. Life Strategy Simulator (bootstrap_gui.sections.lifecycle)
+  5. Research (bootstrap_gui.sections.research): research bot and band
+     search runs, the results ledger, and the browser research dashboard
 
 Shared theming, widgets, background-job threading, and persistence live in
 the ``bootstrap_gui`` package; this module still hosts the three original
@@ -3508,6 +3510,7 @@ _SECTIONS = [
     ("explorer", "2  SPACE EXPLORER"),
     ("single", "3  SINGLE BOOTSTRAP"),
     ("lifecycle", "4  LIFE STRATEGY"),
+    ("research", "5  RESEARCH"),
 ]
 
 
@@ -3529,6 +3532,7 @@ class BootstrapApp(tk.Tk):
             "explorer": lambda parent: SpaceExplorerSection(parent, self.library),
             "single": lambda parent: SingleBootstrapSection(parent, self.library),
             "lifecycle": self._make_lifecycle_section,
+            "research": self._make_research_section,
         }
         self.sections: dict[str, tk.Widget] = {}
 
@@ -3554,6 +3558,10 @@ class BootstrapApp(tk.Tk):
     def _make_lifecycle_section(self, parent):
         from bootstrap_gui.sections.lifecycle import LifeStrategySection
         return LifeStrategySection(parent, self.library)
+
+    def _make_research_section(self, parent):
+        from bootstrap_gui.sections.research import ResearchSection
+        return ResearchSection(parent, self.library)
 
     def _on_library_error(self, msg: str) -> None:
         _gui_log.error("[LIBRARY] %s", msg)

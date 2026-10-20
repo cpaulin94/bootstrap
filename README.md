@@ -27,7 +27,9 @@ bootstrap/
 │   ├── optimize.py                #   research bot: single-objective evolutionary search
 │   ├── validate.py                #   research bot: baselines, equivalence set, PBO, tax cost
 │   ├── research.py                #   research bot: per-iteration worker + convergence
-│   └── bands.py                   #   minimum-risk portfolios per return band (band_search)
+│   ├── bands.py                   #   minimum-risk portfolios per return band (band_search)
+│   ├── ledger.py                  #   results ledger: every portfolio found, one common measurement
+│   └── runinfo.py                 #   reads run directories back for the research dashboard
 │
 ├── gui.py                         # Tkinter desktop application (4 sections, see below)
 ├── main.py                        # Entry point — `uv run main.py`
@@ -37,7 +39,8 @@ bootstrap/
 │   ├── run_single.py              #   evaluate one portfolio
 │   ├── run_multi.py               #   mass search (random / grid)
 │   ├── research.py                #   long-running robust portfolio research bot
-│   └── band_search.py             #   several different minimum-risk portfolios per return band
+│   ├── band_search.py             #   several different minimum-risk portfolios per return band
+│   └── ledger.py                  #   results ledger: harvest / verify / top / serve the dashboard
 │
 ├── notebooks/                     # Interactive analysis
 │   ├── single_bootstrap.ipynb     #   single portfolio plots
@@ -431,6 +434,23 @@ caffeinate -i uv run scripts/research.py --hours 8 --view GOLD=0.1 --current rea
 
 Ctrl-C writes the report and exits. Re-running the same `--name` resumes.
 `uv run scripts/research.py --help` lists every knob.
+
+### Research panel and results ledger
+
+`uv run main.py` → tab **5 RESEARCH** launches research and band-search runs
+(as separate processes that survive closing the app), shows their state and
+log, and opens the research dashboard in the browser:
+
+- **Risultati**: every portfolio ever found (runs, band search, library,
+  baselines), re-measured with one common protocol so they are comparable;
+  a Pareto frontier on any metrics you pick, filters (e.g. `GOLD ≤ 15%`),
+  the leaderboard, the equivalence set and the recommended portfolio.
+- **Ricerche**: the anatomy of each run: data window and which asset sets
+  it, worlds and regimes, limits vs where each iteration's optimum landed,
+  convergence, score per iteration, how the bagged portfolio formed and the
+  evolutionary search inside an iteration. Live while a run is going.
+
+Headless: `uv run scripts/ledger.py verify`, `top --gamma 3`, `serve --open`.
 
 ### Minimum-risk portfolios per return band (`scripts/band_search.py`)
 

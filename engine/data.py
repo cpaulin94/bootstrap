@@ -57,6 +57,18 @@ def load_type_map() -> dict[str, str]:
     return _TYPE_MAP_CACHE
 
 
+def load_ter_map() -> dict[str, float]:
+    """Ticker -> annual TER as a FRACTION (``TER_table.csv`` stores percent)."""
+    out: dict[str, float] = {}
+    with open(cfg.TER_FILE, newline="", encoding="utf-8") as f:
+        reader = csv.reader(f)
+        next(reader)
+        for row in reader:
+            if len(row) >= 2 and row[0].strip():
+                out[row[0].strip().upper()] = float(row[1]) / 100.0
+    return out
+
+
 # ═══════════════════════════════════════════════════════════════════════════════
 # Date helpers
 # ═══════════════════════════════════════════════════════════════════════════════

@@ -13,6 +13,8 @@ Stato (2026-09-23): **implementato** sul branch `research-bot`. 296 test passano
   - gli equivalenti sono quelli con score **medio** entro una tolleranza. La regola "P(≥ migliore)
     ≥ 10%" è stata provata e scartata: lasciava passare portafogli volatili come il 52% oro;
   - la convergenza si misura con l'errore standard dei pesi bagged.
+Pannello GUI (2026-10-20): scheda 5 RESEARCH + dashboard nel browser e registro dei
+risultati `results/ledger.json` (vedi `engine/ledger.py`).
 Tutti i numeri sotto sono stati misurati sui dati reali del repo (universo di `search.csv`,
 15 asset, finestra comune, rendimenti after-TER), **prima** della conversione valutaria di
 XDWS e BTOP50. I risultati aggiornati sono nel report del bot.

@@ -64,6 +64,7 @@ from engine.validate import (
 from engine.research import (
     bagged_standard_error, init_worker, make_builder, run_iteration,
 )
+from engine.runinfo import write_status
 
 log = logging.getLogger("bootstrap.research")
 LIBRARY_FILE = os.path.join(cfg.BASE_DIR, ".portfolio_library.json")
@@ -95,6 +96,12 @@ class Store:
             self.db.execute("INSERT INTO meta VALUES ('config_hash', ?)", (config_hash,))
             self.db.execute("INSERT INTO meta VALUES ('config', ?)", (json.dumps(config),))
             self.db.commit()
+
+    def set_args(self, args: dict) -> None:
+        """The CLI arguments of the latest (re)start, for viewers. Not part of
+        the config hash: time budget or report settings may change on resume."""
+        self.db.execute("INSERT OR REPLACE INTO meta VALUES ('args', ?)", (json.dumps(args),))
+        self.db.commit()
 
     def add(self, res: dict) -> None:
         self.db.execute("INSERT OR REPLACE INTO iterations VALUES (?, ?, ?)",
@@ -456,6 +463,7 @@ def main(argv=None) -> None:
     store = Store(os.path.join(out_dir, "research.sqlite"), config_hash, config, args.fresh)
     done = store.done_bs()
     n_workers = cpu_count() if args.workers == -1 else max(1, args.workers)
+    store.set_args({**vars(args), "workers_resolved": n_workers})
     log.info("[RESEARCH] run=%s  universe=%s  window=%s→%s (%d months)", args.name,
              ctx["tickers"], *ctx["window"], ctx["returns"].shape[0])
     log.info("[RESEARCH] gammas=%s worlds=%s views=%s workers=%d  resumed %d iterations",
@@ -466,6 +474,10 @@ def main(argv=None) -> None:
         return
 
     deadline = time.time() + args.hours * 3600
+    write_status(out_dir, kind="research", name=args.name, pid=os.getpid(), state="running",
+                 status="in corso", started=time.time(), deadline=deadline,
+                 iterations=len(done), se=None, converge_tol=args.converge_tol,
+                 min_iters=args.min_iters, workers=n_workers)
     next_report = time.time() + args.report_every * 60
     status = "in corso"
     next_b = 0
@@ -495,6 +507,8 @@ def main(argv=None) -> None:
                              len(results), res["elapsed"], res["b"],
                              [round(s, 4) for s in res["score"]],
                              f"{gap * 100:.2f}pp" if np.isfinite(gap) else "-")
+                    write_status(out_dir, iterations=len(results),
+                                 se=float(gap) if np.isfinite(gap) else None)
                     if (not args.no_early_stop and len(results) >= args.min_iters
                             and gap < args.converge_tol):
                         status = "convergito"
@@ -509,7 +523,11 @@ def main(argv=None) -> None:
     except KeyboardInterrupt:
         status = "interrotto (Ctrl-C)"
         log.info("[RESEARCH] interrupted — writing final report")
-    write_report(ctx, args, store, out_dir, status)
+    write_status(out_dir, status=f"{status} · scrivo il report")
+    try:
+        write_report(ctx, args, store, out_dir, status)
+    finally:
+        write_status(out_dir, state="finished", status=status, ended=time.time())
     log.info("[RESEARCH] %s → %s", status, os.path.join(out_dir, "report.md"))
 
 
