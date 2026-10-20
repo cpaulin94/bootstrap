@@ -53,6 +53,23 @@ def asset_classes(tickers: list[str]) -> dict:
     }
 
 
+def _data_stamp() -> tuple:
+    """(name, mtime, size) of every file a verification context reads."""
+    files = [cfg.SEARCH_CSV, cfg.TER_FILE]
+    try:
+        files += [os.path.join(cfg.STANDARD_DIR, f) for f in sorted(os.listdir(cfg.STANDARD_DIR))]
+    except OSError:
+        pass
+    out = []
+    for f in files:
+        try:
+            st = os.stat(f)
+            out.append((f, st.st_mtime_ns, st.st_size))
+        except OSError:
+            out.append((f, None, None))
+    return tuple(out)
+
+
 def _clean(x: Any) -> Any:
     """JSON-safe: NaN/inf -> None, tuples -> lists, recursively."""
     if isinstance(x, float):
@@ -81,7 +98,7 @@ class ResearchService:
         self.library_get = library_get
         self.library_add = library_add
         self._ctx: Optional[L.VerifyContext] = None
-        self._ctx_checked = 0.0
+        self._ctx_stamp: Optional[tuple] = None
         self.version = 1
         self.job: dict = {"state": "idle"}
         self._job_stop = threading.Event()
@@ -90,15 +107,23 @@ class ResearchService:
 
     # ── context (current data under the ledger protocol) ────────────────
     def ctx(self, force: bool = False) -> L.VerifyContext:
-        """Reloaded at most every 10 s: a data refresh (``preprocess.py``)
-        changes the hash and therefore the verification key."""
-        if force or self._ctx is None or time.time() - self._ctx_checked > 10:
+        """The current data under the ledger protocol. Reloaded only when a
+        data file changed on disk (``preprocess.py``, a new ``search.csv``):
+        that changes the hash and therefore the verification key. Checking
+        is a few ``stat`` calls, so callers may ask as often as they like."""
+        stamp = _data_stamp()
+        if force or self._ctx is None or stamp != self._ctx_stamp:
             with self.lock:
-                new = L.make_context(self.ledger.protocol)
+                level = logging.getLogger("bootstrap.data").level
+                logging.getLogger("bootstrap.data").setLevel(logging.WARNING)
+                try:
+                    new = L.make_context(self.ledger.protocol)
+                finally:
+                    logging.getLogger("bootstrap.data").setLevel(level)
                 if self._ctx is None or new.key != self._ctx.key:
                     self.version += 1
                 self._ctx = new
-                self._ctx_checked = time.time()
+                self._ctx_stamp = stamp
         return self._ctx
 
     def bump(self) -> None:
