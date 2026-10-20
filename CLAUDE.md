@@ -37,6 +37,17 @@ uv run pytest           # engine + lifecycle test suite
   cause tk/ttk visual inconsistency).
 - `gui.py` — the three legacy sections + `BootstrapApp` (the window shell,
   nav, status bar, lazy per-tab construction).
+- Research bot: `engine/worlds.py` (alternative evaluation worlds),
+  `engine/objective.py` (vectorised-over-portfolios evaluator, CRRA certainty
+  equivalent, robust score), `engine/optimize.py` (single-objective
+  evolutionary search), `engine/validate.py` (baselines, equivalence set,
+  CSCV/PBO, switching cost), `engine/research.py` (worker function; it lives in
+  the engine so 'spawn' workers can import it), `scripts/research.py` (CLI,
+  SQLite persistence, report). Rationale and measurements: `PLAN_RESEARCH_BOT.md`.
+  `engine/bands.py` + `scripts/band_search.py`: several different minimum-risk
+  portfolios per return band. Band edges are compared at FINAL fidelity; the
+  search shifts them by `level_offset` (common-random-numbers level noise).
+- `data/README.md` — provenance and currency of every series.
 - `tests/` — one file per `engine/` module. `test_lifecycle.py` is the
   most important: every test there is a closed-form check with a hand-computed
   expected value, not just a "does it run" smoke test.
@@ -99,6 +110,18 @@ uv run pytest           # engine + lifecycle test suite
   lands in the already-open tab (zoom preserved via `uirevision`) instead
   of needing a manual reload. `fig.write_html` is only the fallback for
   when the local click server couldn't bind a port.
+- **Every series in `data/standard/` is EUR.** `TER_table.csv`'s `CURRENCY`
+  column records the RAW source currency; `scripts/preprocess.py` converts USD
+  sources with `data/fx/EURUSD.csv`. XDWS (msci.com exports are USD) and
+  BTOP50 used to sit unconverted in the EUR matrix, which gave them the wrong
+  crisis behaviour. Check the currency of any new source.
+- **Research bot: choose on expected score, not win probability.** Candidates
+  are compared on their MEAN robust score across resampled histories, and the
+  equivalents are those within an explicit `--tolerance`. A
+  P(beats-the-best) threshold was tried first: it let a volatile 52%-gold
+  portfolio through as "equivalent" because it wins in a few histories.
+  Finalists are always re-scored with a fresh seed (`final_seed !=
+  screen_seed`, enforced) so a long search cannot overfit one draw.
 - Numbers formatted for the UI go through `bootstrap_gui/fmt.py`
   (`money`, `pct`, `ratio`) — don't hand-roll `f"{x:.1%}"` in a new call site.
 

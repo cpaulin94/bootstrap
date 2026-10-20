@@ -21,7 +21,13 @@ bootstrap/
 │   ├── pareto.py                  #   N-dimensional Pareto frontier
 │   ├── search.py                  #   random / grid portfolio samplers
 │   ├── runner.py                  #   single + multi bootstrap orchestrators
-│   └── lifecycle.py               #   life-strategy simulator (accumulate/hold/withdraw + taxes)
+│   ├── lifecycle.py               #   life-strategy simulator (accumulate/hold/withdraw + taxes)
+│   ├── worlds.py                  #   research bot: hist / shrunk / views / regime worlds
+│   ├── objective.py               #   research bot: CRRA certainty equivalent, robust score
+│   ├── optimize.py                #   research bot: single-objective evolutionary search
+│   ├── validate.py                #   research bot: baselines, equivalence set, PBO, tax cost
+│   ├── research.py                #   research bot: per-iteration worker + convergence
+│   └── bands.py                   #   minimum-risk portfolios per return band (band_search)
 │
 ├── gui.py                         # Tkinter desktop application (4 sections, see below)
 ├── main.py                        # Entry point — `uv run main.py`
@@ -29,7 +35,9 @@ bootstrap/
 ├── scripts/                       # Thin CLI entry points
 │   ├── preprocess.py              #   raw Curvo data → standardised CSVs
 │   ├── run_single.py              #   evaluate one portfolio
-│   └── run_multi.py               #   mass search (random / grid)
+│   ├── run_multi.py               #   mass search (random / grid)
+│   ├── research.py                #   long-running robust portfolio research bot
+│   └── band_search.py             #   several different minimum-risk portfolios per return band
 │
 ├── notebooks/                     # Interactive analysis
 │   ├── single_bootstrap.ipynb     #   single portfolio plots
@@ -38,11 +46,15 @@ bootstrap/
 ├── tests/                         # pytest suite for engine/
 │
 ├── data/
-│   ├── TER_table.csv              # Annual TER per ticker + asset TYPE
-│   ├── raw_curvo/                 # Raw CSV exports from Curvo
+│   ├── README.md                  # Data provenance and currency (read this before adding data)
+│   ├── TER_table.csv              # Annual TER, asset TYPE, raw-source CURRENCY per ticker
+│   ├── fx/EURUSD.csv              # ECB month-end EUR/USD, used to convert USD sources to EUR
+│   ├── raw_curvo/                 # Raw CSV exports from Curvo (EUR)
+│   ├── raw_msci/                  # msci.com index exports (.xlsx, USD)
 │   └── standard/                  # Preprocessed monthly returns (auto-generated)
 │
-├── results/                       # Multi-bootstrap output (auto-generated, gitignored)
+├── results/                       # Run output. research/ and bands/ are versioned (findings);
+│                                  #   multi-bootstrap CSV and scatter files are gitignored
 │   └── multi_bootstrap_results.csv
 │
 ├── search.csv                     # Search space (tickers + weight ranges)
@@ -385,6 +397,55 @@ reliably than a budget split across generations. This is an inherent,
 expected trade-off of multi-objective refinement (a dense, wide frontier)
 versus single-objective extreme-seeking, not a bug — `exploration_frac`
 is the knob to trade one for the other.
+
+---
+
+## Research bot (`scripts/research.py`)
+
+The Space Explorer shows a Pareto cloud. The research bot answers a
+different question: *which portfolio should I hold, given that 24 years of
+data cannot tell most "good" portfolios apart?* Background and measurements
+are in `PLAN_RESEARCH_BOT.md`. In short:
+
+1. Every candidate is scored by its **CRRA certainty equivalent** (one risk
+   aversion knob, `--gammas`) in the **worst** of several worlds
+   (`engine/worlds.py`): the history as-is; `shrunk`, where each asset's mean
+   is re-centred on an equal-Sharpe prior (only volatility, correlations and
+   tails are kept); `views`, the same with your per-asset priors (`--view
+   GOLD=0.1`); and `regime`, where equity-up/down × bonds-up/down regimes are
+   re-balanced.
+2. **Resampled efficiency** (Michaud): every iteration re-optimises that score
+   on a block-resampled alternative history. The **bagged** portfolio is the
+   average of the optima. The run stops when every bagged weight's
+   standard error is below `--converge-tol`, or when `--hours` runs out.
+3. The report (`results/research/<name>/report.md`) re-scores the bagged
+   portfolios, 1/N, inverse-vol, your `--current` portfolio and every
+   library portfolio on many resampled histories. It keeps those within
+   `--tolerance` of the best **expected** score and recommends the simplest
+   of them. It also shows the tax cost of switching and a CSCV overfitting
+   diagnostic.
+
+```bash
+caffeinate -i uv run scripts/research.py --hours 8 --view GOLD=0.1 --current real_love_corr --name overnight
+```
+
+Ctrl-C writes the report and exits. Re-running the same `--name` resumes.
+`uv run scripts/research.py --help` lists every knob.
+
+### Minimum-risk portfolios per return band (`scripts/band_search.py`)
+
+For each band of median 10-year return (default 6.0–9.0% in 0.5pp steps) the script finds
+up to `--per-band` portfolios that minimise the worst-2% max drawdown (`--risk p5` minimises
+the 5th-percentile return instead). Each one must differ from the others in its band by at
+least `--min-turnover` of the portfolio. Proposals are then re-measured with a fresh seed,
+monthly drawdowns, neutral expected returns and resampled histories. The search bands are
+shifted by the measured screening-vs-final level offset (`engine.bands.level_offset`),
+because with common random numbers one draw moves every portfolio's median by the same
+0.2–0.5pp.
+
+```bash
+uv run scripts/band_search.py --cap GOLD=0.15 --cap BTOP50=0.15 --current real_love_corr --name bande
+```
 
 ---
 
