@@ -20,7 +20,9 @@ DATA_DIR     = os.path.join(BASE_DIR, "data")
 STANDARD_DIR  = os.path.join(DATA_DIR, "standard")
 RAW_DIR       = os.path.join(DATA_DIR, "raw_curvo")
 RAW_MSCI_DIR  = os.path.join(DATA_DIR, "raw_msci")
+RAW_EXT_DIR   = os.path.join(DATA_DIR, "raw_ext")    # ETF prices extending a series past its source
 TER_FILE      = os.path.join(DATA_DIR, "TER_table.csv")
+FX_FILE       = os.path.join(DATA_DIR, "fx", "EURUSD.csv")   # month-end USD per EUR
 RESULTS_DIR  = os.path.join(BASE_DIR, "results")
 RESULTS_FILE = os.path.join(RESULTS_DIR, "multi_bootstrap_results.csv")
 
