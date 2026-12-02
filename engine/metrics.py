@@ -83,6 +83,26 @@ def effective_n_types(weights: np.ndarray, tickers: list[str]) -> float:
     return round(float(np.exp(_shannon_nats(tw))), 6)
 
 
+def effective_n_sources(weights: np.ndarray, loadings: np.ndarray) -> np.ndarray:
+    """Effective number of return SOURCES per portfolio: ``exp(H)`` of each
+    row's exposure to the columns of *loadings*.
+
+    ``weights`` is ``(n, A)`` (or ``(A,)``), ``loadings`` is ``(A, S)``: how
+    much of each asset is each source (e.g. a value fund = 0.75 equity beta +
+    0.25 value premium; scale rows by volatility beforehand for a risk-based
+    view). Exposures are ``weights @ loadings``, clipped at 0, normalised to
+    sum to 1. A portfolio drawing on one source scores 1, one spread evenly
+    over *k* sources scores *k* — unlike :func:`effective_n_types`, two funds
+    that are mostly the same equity market do not count as two classes.
+    Rows with no positive exposure score 1.
+    """
+    X = np.maximum(np.atleast_2d(np.asarray(weights, dtype=np.float64)) @ loadings, 0.0)
+    tot = X.sum(axis=1, keepdims=True)
+    p = np.divide(X, tot, out=np.zeros_like(X), where=tot > 0)
+    plogp = np.where(p > 0, p * np.log(np.where(p > 0, p, 1.0)), 0.0)
+    return np.exp(-plogp.sum(axis=1))
+
+
 # ═══════════════════════════════════════════════════════════════════════════════
 # Simulation-based metrics  (operate on (n_sim, T+1) paths matrix)
 # ═══════════════════════════════════════════════════════════════════════════════

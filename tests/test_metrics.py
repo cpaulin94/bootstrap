@@ -230,3 +230,18 @@ def test_compute_metrics_raises_on_zero_simulated_steps():
     with pytest.raises(ValueError):
         compute_metrics(paths, horizon_years=10, horizon_months=120, block_size=1,
                         percentiles=[50], vol_windows=[], bad_pct=2)
+
+
+def test_effective_n_sources_closed_form():
+    from engine.metrics import effective_n_sources
+    L = np.array([[1.0, 0.0, 0.0],     # pure equity
+                  [0.75, 0.25, 0.0],   # value fund = 75% equity beta + 25% value
+                  [0.0, 0.0, 1.0]])    # bonds
+    W = np.array([[0.5, 0.5, 0.0],     # two equity funds: exposure (.875, .125, 0)
+                  [0.0, 0.0, 1.0],
+                  [0.5, 0.0, 0.5]])
+    p = np.array([0.875, 0.125])
+    np.testing.assert_allclose(effective_n_sources(W, L),
+                               [np.exp(-(p * np.log(p)).sum()), 1.0, 2.0])
+    # negative exposures are dropped; no exposure at all counts as one source
+    np.testing.assert_allclose(effective_n_sources(np.array([1.0]), np.array([[-1.0, 0.0]])), [1.0])

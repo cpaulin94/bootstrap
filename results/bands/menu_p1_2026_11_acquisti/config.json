@@ -1,0 +1,380 @@
+{
+ "tickers": [
+  "BTOP50",
+  "EXUS",
+  "GOLD",
+  "GOVH",
+  "HPRD",
+  "IWMO",
+  "IWVL",
+  "LGAP",
+  "MVOL",
+  "MWEQ",
+  "PRAM",
+  "SP5A",
+  "WEBN",
+  "WRDA",
+  "XDWS"
+ ],
+ "lo": [
+  0.0,
+  0.013333333333333334,
+  0.05666666666666667,
+  0.06333333333333334,
+  0.06999999999999999,
+  0.09666666666666666,
+  0.09333333333333334,
+  0.02,
+  0.0,
+  0.06,
+  0.08666666666666667,
+  0.013333333333333334,
+  0.0,
+  0.013333333333333334,
+  0.08
+ ],
+ "hi": [
+  0.15,
+  0.3,
+  0.1,
+  0.3,
+  0.3,
+  0.3,
+  0.3,
+  0.3,
+  0.3,
+  0.3,
+  0.3,
+  0.3,
+  0.3,
+  0.3,
+  0.3
+ ],
+ "window": [
+  "1999-01",
+  "2026-06"
+ ],
+ "bands": [
+  [
+   0.06,
+   0.065
+  ],
+  [
+   0.065,
+   0.07
+  ],
+  [
+   0.07,
+   0.075
+  ],
+  [
+   0.075,
+   0.08
+  ],
+  [
+   0.08,
+   0.085
+  ]
+ ],
+ "per_band": 3,
+ "min_turnover": 0.15,
+ "risk": "p1",
+ "horizon": 10,
+ "block": 12,
+ "n_sim": 50000,
+ "n_sim_final": 50000,
+ "population": 1200,
+ "generations": 14,
+ "resampled": 100,
+ "history_block": 24,
+ "current": "real_love_corr",
+ "seed": 0,
+ "buy_only": 0.5,
+ "floors": [],
+ "caps": [
+  "GOLD=0.10",
+  "BTOP50=0.15"
+ ],
+ "diversity": {
+  "_doc": "Fundamental diversification measures for scripts/band_search.py --diversity and the menu quality score. Each measure maps every asset to a few columns; a portfolio's exposure to the columns is weights @ loadings (each asset's row first multiplied by its historical annualised volatility when vol_weighted, negative entries dropped when positive_only). The measure is exp(Shannon entropy) of the normalised exposure: 1 = everything from one column, k = spread evenly over k columns. In the band search each measure lowers the objective by weight x (measure - 1), in the units of the risk measure (0.001 = 0.1 points of p1). Judgements as of 25 Nov 2026; edit freely.",
+  "measures": [
+   {
+    "name": "fonti",
+    "label": "Fonti di rendimento",
+    "weight": 0.001,
+    "vol_weighted": true,
+    "positive_only": false,
+    "columns": [
+     "utili",
+     "value",
+     "momentum",
+     "difensivo",
+     "affitti",
+     "durata",
+     "oro",
+     "trend"
+    ],
+    "_columns_doc": "utili = equity beta (corporate earnings growth); value / momentum / difensivo = the style premium on top of beta in long-only factor funds (value and momentum are close to anticorrelated as premia; difensivo = low-risk anomaly and stable cash flows); affitti = rents and real-asset income; durata = term premium of government bonds; oro = monetary/crisis hedge with no cash flows; trend = time-series momentum across futures (crisis convexity).",
+    "loadings": {
+     "SP5A": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "WRDA": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "WEBN": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "EXUS": [
+      0.9,
+      0.1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "MWEQ": [
+      0.9,
+      0.1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "LGAP": [
+      0.9,
+      0.1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "PRAM": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "IWVL": [
+      0.75,
+      0.25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "IWMO": [
+      0.75,
+      0,
+      0.25,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "MVOL": [
+      0.65,
+      0,
+      0,
+      0.35,
+      0,
+      0,
+      0,
+      0
+     ],
+     "XDWS": [
+      0.65,
+      0,
+      0,
+      0.35,
+      0,
+      0,
+      0,
+      0
+     ],
+     "HPRD": [
+      0.5,
+      0,
+      0,
+      0,
+      0.5,
+      0,
+      0,
+      0
+     ],
+     "GOVH": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "GOLD": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "BTOP50": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   {
+    "name": "regimi",
+    "label": "Cicli economici",
+    "weight": 0.002,
+    "vol_weighted": false,
+    "positive_only": true,
+    "columns": [
+     "G+I-",
+     "G+I+",
+     "G-I-",
+     "G-I+"
+    ],
+    "_columns_doc": "growth up / inflation down, reflation, deflationary recession, stagflation. Loadings = how well each asset does in each regime, -2..+2 (same judgements as the quality score); only the positive part counts here: the measure says how many regimes the portfolio has a winning engine for.",
+    "loadings": {
+     "SP5A": [
+      2,
+      0,
+      -2,
+      -2
+     ],
+     "WRDA": [
+      2,
+      0.5,
+      -2,
+      -2
+     ],
+     "WEBN": [
+      2,
+      0.5,
+      -2,
+      -2
+     ],
+     "MWEQ": [
+      1.5,
+      1,
+      -2,
+      -1.5
+     ],
+     "EXUS": [
+      1.5,
+      1,
+      -2,
+      -1.5
+     ],
+     "LGAP": [
+      1,
+      1.5,
+      -2,
+      -1
+     ],
+     "PRAM": [
+      1.5,
+      1.5,
+      -2,
+      -1.5
+     ],
+     "IWMO": [
+      2,
+      1,
+      -1.5,
+      -1
+     ],
+     "IWVL": [
+      1,
+      2,
+      -2,
+      0
+     ],
+     "MVOL": [
+      1,
+      -0.5,
+      -1,
+      -0.5
+     ],
+     "XDWS": [
+      0.5,
+      -0.5,
+      -0.5,
+      0
+     ],
+     "HPRD": [
+      1,
+      0,
+      -2,
+      -2
+     ],
+     "GOVH": [
+      1,
+      -2,
+      2,
+      -2
+     ],
+     "GOLD": [
+      -1,
+      1,
+      1,
+      2
+     ],
+     "BTOP50": [
+      0,
+      1,
+      1.5,
+      2
+     ]
+    },
+    "_weight_doc": "twice the sources weight: among good portfolios the regime measure spans about 3.2-4.0 (vs 2.8-4.8 for sources), so the same pull needs a larger weight."
+   }
+  ]
+ }
+}

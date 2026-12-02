@@ -1,0 +1,14 @@
+{
+ "kind": "bands",
+ "name": "menu_p1_2026_11b_frontiera",
+ "pid": 67590,
+ "state": "finished",
+ "status": "completata",
+ "started": 1795699822.570997,
+ "bands_total": 12,
+ "updated": 1795701644.908909,
+ "workers": 4,
+ "proposals_total": 60,
+ "bands_done": 12,
+ "ended": 1795701644.908855
+}

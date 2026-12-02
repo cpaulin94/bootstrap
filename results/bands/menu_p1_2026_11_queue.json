@@ -1,0 +1,15 @@
+{
+ "_doc": "Searches for the Nov 2026 menu (gold <= 10%, diversity tie-breakers, buy-only with new money = 0.5x). Run with: uv run scripts/band_queue.py results/bands/menu_p1_2026_11_queue.json",
+ "runs": [
+  {"name": "menu_p1_2026_11_oro10",
+   "args": ["--risk", "p1", "--diversity", "data/diversity_sources.json", "--cap", "GOLD=0.10", "--cap", "BTOP50=0.15",
+            "--per-band", "6", "--min-turnover", "0.30", "--current", "real_love_corr"]},
+  {"name": "menu_p1_2026_11_acquisti",
+   "args": ["--risk", "p1", "--diversity", "data/diversity_sources.json", "--cap", "GOLD=0.10", "--cap", "BTOP50=0.15",
+            "--buy-only", "0.5", "--current", "real_love_corr", "--band-min", "0.06", "--band-max", "0.085",
+            "--per-band", "3", "--min-turnover", "0.15"]},
+  {"name": "menu_p1_2026_11_oro5div",
+   "args": ["--risk", "p1", "--diversity", "data/diversity_sources.json", "--cap", "GOLD=0.05", "--cap", "BTOP50=0.15",
+            "--per-band", "2", "--min-turnover", "0.30", "--current", "real_love_corr"]}
+ ]
+}

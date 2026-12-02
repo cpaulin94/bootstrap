@@ -1,0 +1,672 @@
+month,usd_per_eur,source
+1971-01,0.538181,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1971-02,0.538603,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1971-03,0.538381,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1971-04,0.544243,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1971-05,0.553630,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1971-06,0.559365,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1971-07,0.567187,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1971-08,0.577593,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1971-09,0.585330,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1971-10,0.587416,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1971-11,0.592551,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1971-12,0.601860,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1972-01,0.609650,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1972-02,0.615003,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1972-03,0.615777,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1972-04,0.615321,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1972-05,0.616214,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1972-06,0.617976,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1972-07,0.616238,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1972-08,0.613152,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1972-09,0.611208,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1972-10,0.610205,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1972-11,0.610968,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1972-12,0.611675,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1973-01,0.631038,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1973-02,0.672624,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1973-03,0.692335,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1973-04,0.695096,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1973-05,0.728925,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1973-06,0.796743,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1973-07,0.821410,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1973-08,0.806262,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1973-09,0.808447,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1973-10,0.783554,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1973-11,0.746751,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1973-12,0.715041,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1974-01,0.707508,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1974-02,0.733629,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1974-03,0.760494,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1974-04,0.784311,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1974-05,0.784451,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1974-06,0.770311,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1974-07,0.756493,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1974-08,0.740953,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1974-09,0.744602,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1974-10,0.766520,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1974-11,0.788493,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1974-12,0.812484,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1975-01,0.833714,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1975-02,0.841870,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1975-03,0.833197,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1975-04,0.827649,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1975-05,0.833867,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1975-06,0.813001,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1975-07,0.775309,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1975-08,0.753358,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1975-09,0.752175,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1975-10,0.756418,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1975-11,0.750625,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1975-12,0.748763,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1976-01,0.757451,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1976-02,0.763713,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1976-03,0.767300,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1976-04,0.767016,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1976-05,0.761116,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1976-06,0.759251,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1976-07,0.766451,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1976-08,0.779379,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1976-09,0.795242,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1976-10,0.807798,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1976-11,0.815608,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1976-12,0.818992,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1977-01,0.815254,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1977-02,0.815510,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1977-03,0.820765,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1977-04,0.826452,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1977-05,0.829726,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1977-06,0.843573,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1977-07,0.850644,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1977-08,0.842959,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1977-09,0.850108,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1977-10,0.865747,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1977-11,0.890900,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1977-12,0.916322,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1978-01,0.932345,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1978-02,0.951543,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1978-03,0.959660,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1978-04,0.943063,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1978-05,0.933672,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1978-06,0.944936,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1978-07,0.965300,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1978-08,0.986173,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1978-09,1.027636,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1978-10,1.044970,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1978-11,1.033595,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1978-12,1.048792,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1979-01,1.055296,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1979-02,1.052371,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1979-03,1.041434,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1979-04,1.028415,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1979-05,1.031576,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1979-06,1.054892,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1979-07,1.070633,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1979-08,1.079666,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1979-09,1.091546,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1979-10,1.098549,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1979-11,1.116021,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1979-12,1.130967,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1980-01,1.126397,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1980-02,1.086993,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1980-03,1.048868,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1980-04,1.066462,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1980-05,1.099238,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1980-06,1.113088,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1980-07,1.106008,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1980-08,1.092765,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1980-09,1.076967,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1980-10,1.039995,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1980-11,1.005887,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1980-12,0.982757,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1981-01,0.943090,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1981-02,0.921525,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1981-03,0.916229,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1981-04,0.877801,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1981-05,0.837355,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1981-06,0.811852,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1981-07,0.791621,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1981-08,0.806343,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1981-09,0.849353,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1981-10,0.872470,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1981-11,0.871775,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1981-12,0.859411,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1982-01,0.839549,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1982-02,0.824205,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1982-03,0.818858,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1982-04,0.830669,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1982-05,0.825128,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1982-06,0.799054,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1982-07,0.790637,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1982-08,0.784412,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1982-09,0.776519,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1982-10,0.769065,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1982-11,0.786775,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1982-12,0.813488,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1983-01,0.812029,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1983-02,0.808366,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1983-03,0.806426,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1983-04,0.797301,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1983-05,0.780020,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1983-06,0.760990,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1983-07,0.743046,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1983-08,0.732315,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1983-09,0.742151,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1983-10,0.739840,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1983-11,0.719822,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1983-12,0.703452,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1984-01,0.710146,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1984-02,0.738783,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1984-03,0.745865,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1984-04,0.725072,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1984-05,0.712754,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1984-06,0.700032,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1984-07,0.682106,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1984-08,0.661289,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1984-09,0.641351,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1984-10,0.644860,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1984-11,0.641048,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1984-12,0.623407,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1985-01,0.604420,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1985-02,0.592613,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1985-03,0.612196,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1985-04,0.630518,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1985-05,0.633700,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1985-06,0.655221,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1985-07,0.686142,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1985-08,0.694588,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1985-09,0.713900,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1985-10,0.746533,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1985-11,0.765953,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1985-12,0.790226,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1986-01,0.820243,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1986-02,0.849151,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1986-03,0.860008,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1986-04,0.869128,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1986-05,0.876779,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1986-06,0.892129,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1986-07,0.928507,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1986-08,0.953238,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1986-09,0.966596,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1986-10,0.970694,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1986-11,0.974957,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1986-12,1.017216,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1987-01,1.061991,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1987-02,1.068940,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1987-03,1.072504,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1987-04,1.086626,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1987-05,1.084503,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1987-06,1.066724,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1987-07,1.056208,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1987-08,1.066295,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1987-09,1.082370,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1987-10,1.123820,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1987-11,1.179901,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1987-12,1.189990,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1988-01,1.167685,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1988-02,1.159545,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1988-03,1.168359,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1988-04,1.162653,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1988-05,1.133552,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1988-06,1.085544,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1988-07,1.047475,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1988-08,1.041792,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1988-09,1.062098,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1988-10,1.097251,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1988-11,1.115866,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1988-12,1.089227,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1989-01,1.061172,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1989-02,1.051788,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1989-03,1.046374,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1989-04,1.025327,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1989-05,0.996636,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1989-06,1.011293,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1989-07,1.024874,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1989-08,1.008958,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1989-09,1.025209,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1989-10,1.058343,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1989-11,1.096745,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1989-12,1.140796,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1990-01,1.161708,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1990-02,1.156963,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1990-03,1.153356,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1990-04,1.167932,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1990-05,1.169007,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1990-06,1.178074,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1990-07,1.219728,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1990-08,1.245633,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1990-09,1.264455,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1990-10,1.299875,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1990-11,1.310933,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1990-12,1.300730,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1991-01,1.308482,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1991-02,1.265953,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1991-03,1.180464,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1991-04,1.142906,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1991-05,1.116936,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1991-06,1.096318,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1991-07,1.108605,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1991-08,1.138291,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1991-09,1.156407,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1991-10,1.181988,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1991-11,1.228816,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1991-12,1.245054,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1992-01,1.223483,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1992-02,1.192609,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1992-03,1.181457,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1992-04,1.195608,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1992-05,1.224418,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1992-06,1.277100,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1992-07,1.331143,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1992-08,1.349361,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1992-09,1.332170,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1992-10,1.273786,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1992-11,1.234081,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1992-12,1.223756,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1993-01,1.201485,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1993-02,1.189679,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1993-03,1.206330,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1993-04,1.221065,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1993-05,1.199361,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1993-06,1.160782,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1993-07,1.147103,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1993-08,1.179807,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1993-09,1.199032,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1993-10,1.170994,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1993-11,1.146783,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1993-12,1.132846,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1994-01,1.124657,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1994-02,1.141721,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1994-03,1.154123,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1994-04,1.166045,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1994-05,1.191320,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1994-06,1.224712,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1994-07,1.248934,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1994-08,1.256289,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1994-09,1.274797,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1994-10,1.278724,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1994-11,1.257350,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1994-12,1.261206,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1995-01,1.290010,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1995-02,1.345734,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1995-03,1.403443,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1995-04,1.401699,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1995-05,1.391660,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1995-06,1.402143,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1995-07,1.380443,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1995-08,1.346219,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1995-09,1.361034,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1995-10,1.381432,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1995-11,1.368764,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1995-12,1.346986,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1996-01,1.334856,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1996-02,1.328472,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1996-03,1.311810,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1996-04,1.288141,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1996-05,1.278071,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1996-06,1.290725,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1996-07,1.310424,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1996-08,1.308032,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1996-09,1.288580,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1996-10,1.286960,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1996-11,1.276639,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1996-12,1.239134,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1997-01,1.193069,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1997-02,1.160991,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1997-03,1.148308,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1997-04,1.144867,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1997-05,1.139620,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1997-06,1.110958,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1997-07,1.076522,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1997-08,1.078840,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1997-09,1.103871,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1997-10,1.120913,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1997-11,1.114182,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1997-12,1.088052,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1998-01,1.077949,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1998-02,1.074789,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1998-03,1.074522,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1998-04,1.090115,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1998-05,1.096300,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1998-06,1.089478,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1998-07,1.091276,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1998-08,1.122495,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1998-09,1.172369,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1998-10,1.178033,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1998-11,1.166798,synthetic EUR = 1.95583 / DEM-per-USD; month-end approx = geometric mean of FRED EXGEUS monthly averages of this and next month
+1998-12,1.16675,ECU/USD official rate 31-Dec-1998 (EUR replaced ECU 1:1 on 1-Jan-1999)
+1999-01,1.1384,ECB EXR.M.USD.EUR.SP00.E (end of period)
+1999-02,1.1018,ECB EXR.M.USD.EUR.SP00.E (end of period)
+1999-03,1.0742,ECB EXR.M.USD.EUR.SP00.E (end of period)
+1999-04,1.0597,ECB EXR.M.USD.EUR.SP00.E (end of period)
+1999-05,1.0456,ECB EXR.M.USD.EUR.SP00.E (end of period)
+1999-06,1.0328,ECB EXR.M.USD.EUR.SP00.E (end of period)
+1999-07,1.0694,ECB EXR.M.USD.EUR.SP00.E (end of period)
+1999-08,1.0573,ECB EXR.M.USD.EUR.SP00.E (end of period)
+1999-09,1.0665,ECB EXR.M.USD.EUR.SP00.E (end of period)
+1999-10,1.0453,ECB EXR.M.USD.EUR.SP00.E (end of period)
+1999-11,1.0097,ECB EXR.M.USD.EUR.SP00.E (end of period)
+1999-12,1.0046,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2000-01,0.9791,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2000-02,0.9714,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2000-03,0.9553,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2000-04,0.9085,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2000-05,0.9303,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2000-06,0.9556,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2000-07,0.9243,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2000-08,0.8906,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2000-09,0.8765,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2000-10,0.8417,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2000-11,0.8684,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2000-12,0.9305,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2001-01,0.9293,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2001-02,0.9248,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2001-03,0.8832,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2001-04,0.8876,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2001-05,0.848,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2001-06,0.848,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2001-07,0.8755,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2001-08,0.9158,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2001-09,0.9131,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2001-10,0.9042,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2001-11,0.8898,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2001-12,0.8813,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2002-01,0.8637,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2002-02,0.8651,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2002-03,0.8724,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2002-04,0.9008,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2002-05,0.9387,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2002-06,0.9975,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2002-07,0.9783,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2002-08,0.9833,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2002-09,0.986,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2002-10,0.9864,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2002-11,0.9927,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2002-12,1.0487,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2003-01,1.0816,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2003-02,1.0782,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2003-03,1.0895,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2003-04,1.1131,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2003-05,1.1822,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2003-06,1.1427,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2003-07,1.1318,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2003-08,1.0927,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2003-09,1.1652,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2003-10,1.1622,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2003-11,1.1994,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2003-12,1.263,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2004-01,1.2384,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2004-02,1.2418,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2004-03,1.2224,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2004-04,1.1947,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2004-05,1.2198,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2004-06,1.2155,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2004-07,1.2039,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2004-08,1.2111,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2004-09,1.2409,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2004-10,1.2737,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2004-11,1.3295,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2004-12,1.3621,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2005-01,1.3035,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2005-02,1.3257,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2005-03,1.2964,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2005-04,1.2957,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2005-05,1.2331,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2005-06,1.2092,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2005-07,1.2093,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2005-08,1.2198,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2005-09,1.2042,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2005-10,1.2023,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2005-11,1.1769,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2005-12,1.1797,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2006-01,1.2118,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2006-02,1.1875,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2006-03,1.2104,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2006-04,1.2537,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2006-05,1.2868,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2006-06,1.2713,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2006-07,1.2767,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2006-08,1.2851,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2006-09,1.266,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2006-10,1.2696,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2006-11,1.32,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2006-12,1.317,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2007-01,1.2954,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2007-02,1.3211,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2007-03,1.3318,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2007-04,1.3605,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2007-05,1.3453,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2007-06,1.3505,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2007-07,1.3707,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2007-08,1.3705,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2007-09,1.4179,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2007-10,1.4447,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2007-11,1.4761,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2007-12,1.4721,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2008-01,1.487,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2008-02,1.5167,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2008-03,1.5812,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2008-04,1.554,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2008-05,1.5508,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2008-06,1.5764,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2008-07,1.5611,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2008-08,1.4735,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2008-09,1.4303,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2008-10,1.2757,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2008-11,1.2727,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2008-12,1.3917,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2009-01,1.2816,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2009-02,1.2644,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2009-03,1.3308,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2009-04,1.3275,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2009-05,1.4098,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2009-06,1.4134,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2009-07,1.4138,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2009-08,1.4272,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2009-09,1.4643,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2009-10,1.48,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2009-11,1.5023,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2009-12,1.4406,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2010-01,1.3966,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2010-02,1.357,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2010-03,1.3479,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2010-04,1.3315,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2010-05,1.2307,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2010-06,1.2271,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2010-07,1.3028,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2010-08,1.268,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2010-09,1.3648,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2010-10,1.3857,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2010-11,1.2998,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2010-12,1.3362,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2011-01,1.3692,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2011-02,1.3834,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2011-03,1.4207,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2011-04,1.486,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2011-05,1.4385,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2011-06,1.4453,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2011-07,1.426,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2011-08,1.445,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2011-09,1.3503,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2011-10,1.4001,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2011-11,1.3418,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2011-12,1.2939,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2012-01,1.3176,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2012-02,1.3443,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2012-03,1.3356,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2012-04,1.3214,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2012-05,1.2403,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2012-06,1.259,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2012-07,1.2284,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2012-08,1.2611,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2012-09,1.293,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2012-10,1.2993,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2012-11,1.2986,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2012-12,1.3194,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2013-01,1.355,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2013-02,1.3129,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2013-03,1.2805,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2013-04,1.3072,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2013-05,1.3006,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2013-06,1.308,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2013-07,1.3275,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2013-08,1.3235,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2013-09,1.3505,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2013-10,1.3641,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2013-11,1.3611,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2013-12,1.3791,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2014-01,1.3516,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2014-02,1.3813,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2014-03,1.3788,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2014-04,1.385,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2014-05,1.3607,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2014-06,1.3658,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2014-07,1.3379,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2014-08,1.3188,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2014-09,1.2583,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2014-10,1.2524,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2014-11,1.2483,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2014-12,1.2141,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2015-01,1.1305,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2015-02,1.124,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2015-03,1.0759,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2015-04,1.1215,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2015-05,1.097,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2015-06,1.1189,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2015-07,1.0967,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2015-08,1.1215,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2015-09,1.1203,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2015-10,1.1017,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2015-11,1.0579,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2015-12,1.0887,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2016-01,1.092,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2016-02,1.0888,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2016-03,1.1385,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2016-04,1.1403,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2016-05,1.1154,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2016-06,1.1102,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2016-07,1.1113,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2016-08,1.1132,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2016-09,1.1161,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2016-10,1.0946,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2016-11,1.0635,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2016-12,1.0541,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2017-01,1.0755,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2017-02,1.0597,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2017-03,1.0691,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2017-04,1.093,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2017-05,1.1221,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2017-06,1.1412,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2017-07,1.1727,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2017-08,1.1825,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2017-09,1.1806,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2017-10,1.1638,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2017-11,1.1849,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2017-12,1.1993,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2018-01,1.2457,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2018-02,1.2214,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2018-03,1.2321,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2018-04,1.2079,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2018-05,1.1699,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2018-06,1.1658,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2018-07,1.1736,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2018-08,1.1651,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2018-09,1.1576,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2018-10,1.1318,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2018-11,1.1359,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2018-12,1.145,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2019-01,1.1488,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2019-02,1.1416,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2019-03,1.1235,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2019-04,1.1218,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2019-05,1.1151,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2019-06,1.138,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2019-07,1.1151,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2019-08,1.1036,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2019-09,1.0889,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2019-10,1.1154,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2019-11,1.0982,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2019-12,1.1234,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2020-01,1.1052,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2020-02,1.0977,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2020-03,1.0956,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2020-04,1.0876,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2020-05,1.1136,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2020-06,1.1198,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2020-07,1.1848,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2020-08,1.194,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2020-09,1.1708,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2020-10,1.1698,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2020-11,1.198,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2020-12,1.2271,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2021-01,1.2136,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2021-02,1.2121,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2021-03,1.1725,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2021-04,1.2082,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2021-05,1.2201,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2021-06,1.1884,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2021-07,1.1891,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2021-08,1.1834,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2021-09,1.1579,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2021-10,1.1645,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2021-11,1.1363,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2021-12,1.1326,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2022-01,1.1156,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2022-02,1.1199,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2022-03,1.1101,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2022-04,1.054,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2022-05,1.0713,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2022-06,1.0387,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2022-07,1.0198,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2022-08,1,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2022-09,0.9748,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2022-10,0.9914,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2022-11,1.0376,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2022-12,1.0666,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2023-01,1.0833,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2023-02,1.0619,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2023-03,1.0875,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2023-04,1.0981,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2023-05,1.0683,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2023-06,1.0866,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2023-07,1.1023,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2023-08,1.0868,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2023-09,1.0594,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2023-10,1.0619,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2023-11,1.0931,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2023-12,1.105,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2024-01,1.0837,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2024-02,1.0826,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2024-03,1.0811,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2024-04,1.0718,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2024-05,1.0852,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2024-06,1.0705,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2024-07,1.0828,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2024-08,1.1087,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2024-09,1.1196,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2024-10,1.0882,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2024-11,1.0562,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2024-12,1.0389,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2025-01,1.0393,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2025-02,1.0411,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2025-03,1.0815,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2025-04,1.1373,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2025-05,1.1339,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2025-06,1.172,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2025-07,1.1446,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2025-08,1.1658,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2025-09,1.1741,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2025-10,1.1554,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2025-11,1.1566,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2025-12,1.175,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2026-01,1.1919,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2026-02,1.1805,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2026-03,1.1498,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2026-04,1.1702,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2026-05,1.1644,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2026-06,1.1394,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2026-07,1.1485,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2026-08,1.1596,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2026-09,1.1355,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2026-10,1.1172,ECB EXR.M.USD.EUR.SP00.E (end of period)
+2026-11,1.0894,ECB EXR.M.USD.EUR.SP00.E (end of period)

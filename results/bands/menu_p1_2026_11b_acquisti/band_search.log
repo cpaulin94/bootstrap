@@ -1,0 +1,5 @@
+15:00:45 [BANDS] universe=['BTOP50', 'EXUS', 'GOLD', 'GOVH', 'HPRD', 'IWMO', 'IWVL', 'LGAP', 'MVOL', 'MWEQ', 'PRAM', 'SP5A', 'WEBN', 'WRDA', 'XDWS'] window=(1999, 1)→(2026, 6) (330 months) bands=[(0.065, 0.0675), (0.0675, 0.07), (0.07, 0.0725), (0.0725, 0.075), (0.075, 0.0775), (0.0775, 0.08), (0.08, 0.0825)] per_band=6 risk=p1 caps=['GOLD=0.10', 'BTOP50=0.15']
+15:00:45 [BANDS] floors: EXUS≥1.33%, GOLD≥5.67%, GOVH≥6.33%, HPRD≥7.00%, IWMO≥9.67%, IWVL≥9.33%, LGAP≥2.00%, MWEQ≥6.00%, PRAM≥8.67%, SP5A≥1.33%, WRDA≥1.33%, XDWS≥8.00% (buy-only K=0.5)
+15:00:48 [BANDS] screening-vs-final level offset: -0.010pp (bands shifted by it while searching)
+15:13:40 [BANDS] 8 proposals in 772s; final measurements...
+15:13:42 [BANDS] done in 774s → /Users/cpaulin94/Desktop/Personale/source_pers/bootstrap/results/bands/menu_p1_2026_11b_acquisti/report.md

@@ -1,0 +1,14 @@
+{
+ "kind": "bands",
+ "name": "menu_p1_2026_11b_oro5",
+ "pid": 72256,
+ "state": "finished",
+ "status": "completata",
+ "started": 1795702423.825248,
+ "bands_total": 12,
+ "updated": 1795702794.093419,
+ "workers": 4,
+ "proposals_total": 12,
+ "bands_done": 12,
+ "ended": 1795702794.093361
+}

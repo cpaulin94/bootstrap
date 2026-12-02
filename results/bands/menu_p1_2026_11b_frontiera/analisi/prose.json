@@ -1,0 +1,200 @@
+{
+ "title": "Menu portafogli 6–9%",
+ "eyebrow": "Analisi di portafoglio · dati da gennaio 1999 a giugno 2026, contesto a fine novembre 2026",
+ "h1": "Dal 6 al 9% a gradini di un quarto di punto, con la frontiera tra rischio e diversificazione",
+ "dek": "Fasce da un quarto di punto, la frontiera tra caso 1% peggiore e fonti di rendimento in ogni fascia, oro al massimo al 10% e i portafogli raggiungibili solo comprando.",
+ "lead": "Rispetto al menu di ieri cambiano due cose. Le fasce sono di un quarto di punto, così i rendimenti mediani salgono a gradini invece di ammassarsi sul bordo basso di ogni fascia. E in ogni fascia il motore non cerca più sei alternative qualsiasi, ma la frontiera di Pareto tra caso 1% peggiore e numero di fonti di rendimento indipendenti. Ne escono due risultati netti. Fino a circa 4,5 fonti effettive la diversificazione è quasi gratis: in più di metà delle fasce il portafoglio più diversificato è anche il meno rischioso. E comprando soltanto, con una liquidità pari a metà del portafoglio, sopra il 7,5% si arriva alla pari con il menu completo: il caso peggiore passa da −3,1% a −1,45% con un rendimento del 7,6%, o a −2,2% restando all'8%.",
+ "stats": [
+  [
+   "−3,1%",
+   "è il rendimento annuo a 10 anni del portafoglio attuale nell'1% dei casi peggiori; nel menu, tra il 7,5 e l'8,25% di rendimento, si sta tra −1,3% e −2,3%."
+  ],
+  [
+   "−1,4%",
+   "il miglior caso 1% peggiore raggiungibile senza vendere nulla, investendo 50 € ogni 100 di portafoglio, con un rendimento mediano del 7,6% (A7,50-1); oggi è −3,1% con il 7,9%."
+  ],
+  [
+   "7 fasce su 12",
+   "quelle in cui il portafoglio più diversificato è anche il meno rischioso: fino a circa 4,5 fonti di rendimento effettive la diversificazione è quasi gratis. Arrivare a 5 costa 0,4–0,6 punti di caso 1% peggiore."
+  ],
+  [
+   "+0,4 punti",
+   "è quanto sale il rendimento dal gruppo più prudente a quello più ambizioso se nessun asset ripete il vantaggio del 1999–2026; nei dati storici sale di 2,7 punti."
+  ]
+ ],
+ "tier_hi": 62,
+ "tier_lo": 54,
+ "label_ids": [
+  "6.00-2",
+  "6.50-2",
+  "7.00-3",
+  "7.50-2",
+  "8.00-1",
+  "8.50-1",
+  "A6.75-1",
+  "A7.50-1",
+  "A8.00-1"
+ ],
+ "shortlist": [
+  "6.00-2",
+  "6.50-2",
+  "6.75-1",
+  "7.00-3",
+  "7.00-4",
+  "7.50-2",
+  "7.75-1",
+  "8.00-1"
+ ],
+ "fig_title": "Più rendimento si paga con un decennio peggiore più duro",
+ "fig_sub": "Ogni punto è un portafoglio: in verticale il rendimento annuo mediano a 10 anni, in orizzontale quello nell'1% dei casi peggiori, su 50.000 decenni simulati dalla storia 1999–2026.",
+ "fig_note": "Più a destra = meno rischio. Il colore è il punteggio sui fondamentali (alto da 62 in su, medio da 54 a 62, basso sotto 54); i cerchi vuoti sono i portafogli raggiungibili senza vendere; i punti portano alla scheda. Fonte: motore bootstrap del progetto, ricerca a frontiera del 26 novembre 2026.",
+ "fr_title": "Fino a 4,5 fonti la diversificazione è quasi gratis, poi si paga",
+ "fr_sub": "Una linea per fascia di rendimento: ogni punto è il portafoglio meno rischioso con almeno quel numero di fonti di rendimento effettive. In verticale il CAGR a 10 anni nell'1% dei casi peggiori.",
+ "fr_note": "Più a destra = più diversificato; più in alto = meno rischio. A destra di ogni linea la fascia di rendimento mediano. Il colore è il punteggio sui fondamentali. Fonte: motore bootstrap del progetto, ricerca a frontiera del 26 novembre 2026.",
+ "sections_before": [
+  {
+   "h": "Il punto di partenza, a fine novembre 2026",
+   "ps": [
+    "I dati del motore si fermano a giugno 2026, l'ultimo mese in cui tutte le quindici serie sono disponibili (il trend following, BTOP50, arriva fin lì). Restano quindi fuori il calo del momentum di luglio (−10% nei nostri dati), quello di ottobre (circa −8% secondo la scheda MSCI, contro meno dell'1% del World) e la vendita sui titoli AI di novembre, che verso il 20 del mese ha portato S&amp;P 500 e Dow in correzione e ha azzerato il guadagno 2026 del Nasdaq.",
+    "Per la simulazione conta poco: cinque mesi in più su 330 spostano appena la distribuzione, e il campione contiene già l'episodio più simile, lo scoppio della bolla tecnologica del 2000–2003. Per questo la tabella di ogni fascia mostra anche la perdita massima di ciascun portafoglio in quegli anni.",
+    "Cambia invece il punto di partenza, che è il cuore dell'analisi qualitativa. Tre fatti pesano. Primo: il calo ha colpito proprio ciò che aveva trainato il mercato, cioè le mega-cap legate all'AI e il fattore momentum. Le azioni americane restano comunque care rispetto alla loro storia, perché una correzione del 10–15% sposta poco le valutazioni di partenza. Secondo: in Europa la BCE ha alzato i tassi al 2,5% e il mercato ne prezza altri, con il Bund decennale verso il 3,4%. Le obbligazioni rendono più che in qualsiasi momento degli anni 2010, e negli ultimi giorni hanno fatto da rifugio. Terzo: i diversificatori che hanno funzionato ora costano di più. L'oro è quasi raddoppiato in due anni (+96% in euro nel 2024–25), il value ha fatto +35% nel 2026 fino a luglio e gli emergenti +26%.",
+    "Due scenari dominano i prossimi anni, e chiedono protezioni opposte. Se il ciclo di investimenti nell'AI rallenta, si va verso una frenata della crescita con inflazione in calo: vincono le obbligazioni e il trend following, perdono le azioni concentrate sull'AI. Se invece l'inflazione resta alta e la BCE continua a stringere, si va verso uno scenario simile al 2022: perdono insieme azioni e obbligazioni, tengono trend, value e, in parte, oro. Un portafoglio costruito per uno solo dei due è una scommessa, ed è per questo che il punteggio premia l'equilibrio tra i regimi."
+   ]
+  },
+  {
+   "h": "Come leggere i numeri",
+   "ps": [
+    "Il <b>rendimento mediano</b> è il rendimento annuo composto a 10 anni superato da metà dei decenni simulati. Ogni decennio è costruito incollando a caso blocchi di 12 mesi della storia vera, da gennaio 1999 a giugno 2026, in euro, al netto dei costi dei fondi, con ribilanciamento mensile e senza tasse.",
+    "Il <b>caso 1% peggiore</b> è il rendimento annuo che solo un decennio simulato su cento fa peggio: è la misura di rischio che hai chiesto, e quella che il motore ha ottimizzato in ogni fascia. La colonna accanto lo rifà con l'<b>oro che rende solo l'inflazione</b>: stessi decenni, stesse crisi, ma senza la corsa dell'oro del campione.",
+    "Le colonne <b>2000–03</b>, <b>2008</b> e <b>2022</b> sono le perdite massime che ogni portafoglio avrebbe subito negli episodi veri: lo scoppio della bolla tecnologica, la crisi finanziaria, lo shock di inflazione e tassi. <b>Senza vantaggi storici</b> è il rendimento mediano rifatto dando a tutti gli asset lo stesso rapporto tra rendimento e rischio: quello che resta se i vincitori del 1999–2026 non si ripetono.",
+    "<b>Da vendere</b> è la quota del portafoglio attuale da vendere per arrivare al portafoglio indicato, se aggiungi liquidità pari a 0,5 volte il suo valore e compri il resto. Zero vuol dire che basta comprare.",
+    "La ricerca è un'ottimizzazione su 15 asset con 50.000 decenni per candidato: trova portafogli vicini all'ottimo, non l'ottimo esatto. Due ricerche diverse nella stessa fascia possono differire di due o tre decimi nel caso 1% peggiore, ed è anche per questo che a volte il punto con più fonti risulta meno rischioso di quello senza vincoli. Differenze di quell'ordine vanno lette come pareggi: lì decidono la diversificazione e il punteggio qualitativo."
+   ]
+  },
+  {
+   "h": "La frontiera tra rischio e diversificazione",
+   "anchor": "frontiera",
+   "frontier": true,
+   "ps": [
+    "Il vecchio indicatore del motore, il numero effettivo di classi (l'esponenziale dell'entropia di Shannon dei pesi per tipo di fondo), dà al portafoglio attuale 8,5: sembra diversificatissimo. Ma conta momentum, value, emergenti, Pacifico, consumi di base ed equal weight come sei classi diverse, mentre sono per la gran parte la stessa cosa: utili aziendali, con un'inclinazione diversa.",
+    "Per questo ogni fondo è scomposto nelle fonti economiche da cui viene il suo rendimento: utili aziendali, premio value, premio momentum, premio difensivo (bassa volatilità e flussi stabili), affitti, durata (il premio a termine dei titoli di Stato), oro, trend. Un ETF value è per tre quarti mercato azionario e per un quarto premio value; l'immobiliare è metà azioni e metà affitti. Le esposizioni sono pesate per la volatilità, perché a decidere come si muove il portafoglio è il rischio, non il capitale: il 30% in titoli di Stato pesa come un 7% di azioni. L'entropia di queste esposizioni dà le <b>fonti di rendimento effettive</b>, da 1 a 8. Una seconda misura dello stesso tipo conta i <b>regimi coperti</b>, da 1 a 4: quanti dei quattro scenari crescita × inflazione hanno nel portafoglio qualcosa che guadagna.",
+    "Questa volta la diversificazione non è solo un voto: è un asse della ricerca. In ogni fascia di un quarto di punto il motore ha cercato il portafoglio meno rischioso senza vincoli, poi il meno rischioso con almeno 3,5, 4, 4,5 e 5 fonti effettive. Ne esce, fascia per fascia, la frontiera di Pareto: nessun portafoglio della frontiera può avere più fonti senza un caso peggiore più basso, né un caso peggiore più alto senza meno fonti. I portafogli battuti su entrambe le misure da un altro con rendimento almeno uguale sono stati tolti dal menu (8 su 32).",
+    "Due cose emergono. La prima: fino a circa 4,5 fonti effettive la diversificazione non costa nulla. In sette fasce su dodici il portafoglio trovato senza vincoli è battuto da uno più diversificato e meno rischioso, perché lo spazio dei portafogli quasi ottimi è ampio e il vincolo spinge la ricerca verso la parte più equilibrata. La seconda: oltre quella soglia si paga. Arrivare a 5 fonti costa da quattro a sei decimi di caso peggiore tra il 6 e il 7%, e dal 7,25% in su le 5 fonti non si raggiungono più: per rendere di più il motore deve concentrarsi su utili aziendali e fattori.",
+    "Il portafoglio attuale ha 3,1 fonti effettive e copre 3,2 regimi su 4; i portafogli del menu stanno tra 3,3 e 5,3 fonti. In ogni scheda trovi entrambe le misure; la tabella dei giudizi per asset, in fondo, riporta la scomposizione di ogni fondo."
+   ]
+  }
+ ],
+ "current_note": "Rendimento mediano 7,9%, caso 1% peggiore −3,1% annuo, −40% nel 2008. Contando le classi alla vecchia maniera sembra diversificatissimo (8,5), ma le fonti di rendimento effettive sono 3,1 su 8: quasi tutto dipende dagli utili aziendali. Copre 3,2 regimi su 4, perché trend e titoli di Stato non bastano a coprire recessione e stagflazione. Premi e valutazioni sono nella media; l'oro all'8,5% costa pochi punti.",
+ "sections_mid": [
+  {
+   "h": "Senza vendere nulla",
+   "anchor": "solo-acquisti",
+   "buy": true,
+   "ps": [
+    "Hai detto che tendenzialmente compri e basta, e che la nuova liquidità vale circa metà del portafoglio. Allora, per non vendere nulla, ogni posizione di oggi deve restare almeno ai due terzi del suo peso attuale: l'immobiliare almeno al 7%, i consumi di base all'8%, il momentum al 9,7% e così via. Resta libero un terzo del portafoglio, quello che compri con i soldi nuovi.",
+    "Ho chiesto al motore la stessa frontiera del menu con questi pesi minimi. I rendimenti mediani raggiungibili vanno dal 6,8 all'8,0%: con due terzi del portafoglio già decisi non si va oltre. Ogni scheda dice cosa comprare per ogni 100 € di portafoglio attuale.",
+    "Il risultato è netto. Le combinazioni migliori spendono la liquidità soprattutto in trend following fino al limite del 15% e in oro fino al 10%, più titoli di Stato per i rendimenti bassi e momentum o consumi di base per quelli alti. <a href=\"#p-A6-75-1\">A6,75-1</a> compra solo trend, Stato e oro e porta il caso peggiore a −0,4% con un rendimento del 6,8%. <a href=\"#p-A7-50-1\">A7,50-1</a> aggiunge consumi di base e momentum e tiene il 7,6% con −1,45%, alla pari con il miglior portafoglio del menu completo a quel rendimento. <a href=\"#p-A8-00-1\">A8,00-1</a> resta all'8% con −2,2%, due decimi dal migliore del menu. Sotto il 7,5% vendere qualcosa farebbe guadagnare circa mezzo punto di caso peggiore; sopra, quasi niente. Con i versamenti successivi il vincolo si allenta ancora.",
+    "Tra i portafogli del menu, quelli che richiedono meno vendite con la tua liquidità sono <a href=\"#p-7-50-2\">7,50-2</a> (19%), <a href=\"#p-b6-75-1\">6,75-b1</a> (22%), <a href=\"#p-b7-25-1\">7,25-b1</a> (25%), <a href=\"#p-7-00-4\">7,00-4</a> (25%), <a href=\"#p-b7-00-1\">7,00-b1</a> (26%). La colonna «Da vendere» in ogni tabella del menu lo dice per tutti."
+   ]
+  }
+ ],
+ "menu_intro": [
+  "Il menu è diviso per punto percentuale, e ogni punto in quattro fasce da un quarto di punto: così i rendimenti mediani salgono a gradini, invece di ammassarsi sul bordo basso di fasce larghe. In ogni fascia ci sono i punti della frontiera con l'oro fino al 10%, dal meno rischioso al più diversificato (l'etichetta «fonti ≥» dice il vincolo con cui è stato trovato), e l'alternativa migliore con l'oro fino al 5% (sigla con la «b»). Sotto ogni tabella, una scheda per portafoglio con composizione, giudizio, punteggi parziali e quanto andrebbe venduto per arrivarci.",
+  "La barra sopra la composizione divide il portafoglio in tre blocchi: azioni in blu, immobiliare in arancio, diversificatori (titoli di Stato, oro, trend following) in verde. Le posizioni sotto il 2% sono elencate in fondo alla composizione, con un decimale. Limiti della ricerca: al massimo 30% per asset, 10% per l'oro, 15% per il trend following."
+ ],
+ "pp_intro": {
+  "6": "Titoli di Stato tra il 25 e il 30%, trend e oro quasi al massimo: il caso 1% peggiore resta intorno a zero, tra +0,4% e −0,5%, e il decennio reale peggiore non scende sotto il 3% annuo. È la zona dove la diversificazione arriva più lontano, fino a 5,3 fonti, e dove stanno i punteggi più alti.",
+  "7": "Il caso peggiore scende tra −0,4% e −2,3%, e le frontiere si accorciano: dal 7,25% in su le 5 fonti non si raggiungono più. È la zona del portafoglio attuale (7,9%, caso peggiore −3,1%) e dei portafogli raggiungibili senza vendere. A 7,75% il portafoglio meno rischioso rinuncia del tutto ai titoli di Stato e si regge su consumi di base, emergenti e momentum.",
+  "8": "Sopra l'8% i titoli di Stato quasi spariscono, value e momentum vanno al limite e il caso peggiore va da −2,0% a −3,5%. Le fonti effettive non superano 4,4 e il rendimento con medie neutre resta attorno al 5,2%, tre punti sotto il dato storico. È il gruppo con i punteggi più bassi, e all'8,75% il portafoglio della frontiera è più rischioso di quello attuale."
+ },
+ "sections_after": [
+  {
+   "h": "Quanto pesa l'oro",
+   "anchor": "oro",
+   "ps": [
+    "L'oro resta vicino al limite del 10% in 18 portafogli su 24: il criterio del decennio peggiore lo chiede sempre, perché nel 1999–2026 l'oro è salito proprio negli anni peggiori per le azioni. Il campione però parte al minimo di vent'anni dell'oro e lo vede rendere il 10,1% l'anno, molto più di quanto la sua storia secolare e l'assenza di flussi di cassa giustifichino. Nel primo menu, con l'oro fino al 15%, il miglior caso peggiore era più alto di 0,4–1,1 punti.",
+    "La tabella confronta, per ogni fascia, il miglior caso 1% peggiore con l'oro fino al 10% e fino al 5%, sugli stessi 50.000 decenni simulati. Scendere al 5% costa 0,6–1,3 punti. L'ultima colonna rifà la simulazione con l'oro che rende solo l'inflazione, il 2% l'anno, lasciando com'è il suo comportamento nelle crisi.",
+    "<table class=\"menu\" style=\"max-width:36rem\"><thead><tr><th>Fascia</th><th>Oro fino al 10%</th><th>Oro fino al 5%</th><th>Oro al 10% che rende solo l'inflazione</th></tr></thead><tbody><tr><td>6,00%</td><td>+0,43%</td><td>−0,14%</td><td>−0,29%</td></tr><tr><td>6,25%</td><td>+0,31%</td><td>−0,31%</td><td>−0,42%</td></tr><tr><td>6,50%</td><td>+0,23%</td><td>−0,50%</td><td>−0,53%</td></tr><tr><td>6,75%</td><td>−0,12%</td><td>−1,06%</td><td>−0,88%</td></tr><tr><td>7,00%</td><td>−0,43%</td><td>−1,39%</td><td>−1,19%</td></tr><tr><td>7,25%</td><td>−0,80%</td><td>−1,99%</td><td>−1,54%</td></tr><tr><td>7,50%</td><td>−1,53%</td><td>–</td><td>−2,21%</td></tr><tr><td>7,75%</td><td>−1,34%</td><td>−2,06%</td><td>−2,09%</td></tr><tr><td>8,00%</td><td>−1,97%</td><td>−2,77%</td><td>−2,72%</td></tr><tr><td>8,25%</td><td>−2,32%</td><td>−3,39%</td><td>−3,07%</td></tr><tr><td>8,50%</td><td>−2,57%</td><td>−3,91%</td><td>−3,29%</td></tr><tr><td>8,75%</td><td>−3,46%</td><td>−4,46%</td><td>−4,20%</td></tr></tbody></table>",
+    "In quel mondo il caso peggiore dei portafogli con l'oro al 10% scende di 0,6–0,8 punti (per il portafoglio attuale di 0,6). È una parte importante del contributo dell'oro, ma non tutta: anche così i portafogli con il 10% restano davanti alle versioni con il 5% in 11 fasce su 11. Quindi dipende da che cosa temi. Se temi un oro che per dieci anni rende solo l'inflazione, un 10% è ancora difendibile. Se temi un oro che smette di salire nelle crisi, la protezione è sovrastimata e va cercata nei titoli di Stato e nel trend following: le versioni con la «b» sono la strada.",
+    "Il punteggio sui fondamentali ha una componente «poco oro», che vale 100 senza oro e 0 con l'oro al 10%, con peso del 10%: a parità di rendimento e di rischio, il 5% di oro vale 5 punti sul 10%. In 2 fasce su 12 la versione con poco oro supera nel punteggio tutti i portafogli della frontiera, sempre al prezzo di un caso peggiore più basso."
+   ]
+  },
+  {
+   "h": "Con la nuova liquidità",
+   "injection": true,
+   "ps": [
+    "Con un versamento importante non serve vendere tutto ciò che non è nel nuovo portafoglio: basta comprare ciò che manca. Se la nuova liquidità vale k volte il portafoglio attuale, la quota da vendere è la somma, asset per asset, di quanto il peso attuale supera il peso obiettivo moltiplicato per (1 + k). Ogni vendita evitata è una plusvalenza non realizzata, cioè il 26% di tasse rimandato.",
+    "La tabella lo calcola per i portafogli citati nelle conclusioni, per tre livelli di liquidità, e dice quanta ne servirebbe per non vendere nulla. «Mai» vuol dire che il portafoglio esclude un asset che hai oggi. Una nota fiscale: le plusvalenze degli ETF non possono assorbire minusvalenze, mentre le minusvalenze degli ETF si compensano con le plusvalenze da ETC come l'oro fisico. Se qualche posizione è in perdita, conviene partire da lì."
+   ]
+  },
+  {
+   "h": "Le versioni semplificate",
+   "clean": true,
+   "ps": [
+    "Le proposte del motore contengono spesso frazioni dell'1–2%. Per i portafogli citati nelle conclusioni ho tolto le posizioni sotto il 3%, ridistribuito il peso senza superare i limiti e arrotondato all'unità, poi rimisurato tutto con le stesse simulazioni. Quando togliere le posizioni sotto il 3% cambia il portafoglio (succede se gli altri asset sono già al limite e il peso liberato può andare solo sui titoli di Stato), tolgo solo quelle sotto il 2 o l'1%: è il caso di 8,0-1.",
+    "Per i portafogli raggiungibili solo comprando la semplificazione riguarda gli acquisti: tolgo quelli sotto i 50 centesimi ogni 100 € e ne sposto i soldi sugli altri, senza superare i limiti. Le posizioni che hai già restano tutte. Le differenze sono minime: i decimali delle proposte non contano."
+   ]
+  },
+  {
+   "h": "Come è costruito il punteggio",
+   "assets": true,
+   "ps": [
+    "Il punteggio va da 0 a 100 ed è la media pesata di sette componenti, calcolate dai pesi del portafoglio e da un giudizio esplicito su ciascun asset, riportato nella tabella sotto. Ogni giudizio è discutibile e si può cambiare: le formule restano le stesse.",
+    "<b>Premi con fondamento (16%)</b>: media pesata, su una scala da 1 a 5, di quanto è solida la ragione economica per cui l'asset dovrebbe rendere. Alto per l'azionario, che è pagato dagli utili; medio per fattori, immobiliare, titoli di Stato e trend, premi documentati ma più piccoli o più fragili; basso per l'oro, che non ha flussi di cassa.",
+    "<b>Cicli economici (22%)</b>: ogni asset ha un voto da −2 a +2 in ciascuno dei quattro regimi crescita × inflazione (crescita con inflazione in calo, reflazione, recessione deflattiva, stagflazione), dalla letteratura sui premi al rischio (Ilmanen, <i>Expected Returns</i>, 2011; Neville e coautori, 2021, sulle strategie nelle fasi inflazionistiche). Il punteggio premia la distanza ridotta tra regime migliore e peggiore (40%), la tenuta nel peggiore (25%) e il numero di regimi coperti (35%): da 3 o meno vale 0, con 4 vale 100.",
+    "<b>Valutazioni di partenza (16%)</b>: voto da 1 a 5 sul prezzo di oggi di ciascun asset alla luce del ciclo descritto sopra. Basso per S&amp;P 500, momentum e oro; alto per titoli di Stato, ex-USA, value ed equal weight.",
+    "<b>Diversificazione (18%)</b>: per metà il numero di fonti di rendimento effettive (2,5 o meno vale 0, 5 vale 100); per un quarto la quota stimata nelle mega-cap legate all'AI, ricostruita a grandi linee dalla composizione di ciascun indice; per un quarto i pesi di nicchia molto sopra il loro peso nel mercato mondiale (Pacifico oltre l'8%, consumi di base e immobiliare oltre il 10%, emergenti oltre il 15%).",
+    "<b>Dipendenza dalla storia (9%)</b>: differenza tra rendimento mediano storico e rendimento senza vantaggi storici. Un punto o meno vale 100, ogni punto in più ne toglie 35. <b>Costi e semplicità (9%)</b>: TER medio reale (per il trend following il replicatore costa 0,75%) e numero di posizioni oltre sei, con una penalità per quelle sotto il 3%.",
+    "<b>Poco oro (10%)</b>: 100 senza oro, 0 con l'oro al limite del 10%, in linea retta. È il contrappeso esplicito al fatto che la ricerca premia l'oro per la sua corsa nel campione. Rispetto al primo menu sono cambiati i pesi: premi e valutazioni scendono dal 20 al 16%, i cicli dal 25 al 22%, la diversificazione sale dal 15 al 18%, storia e costi scendono al 9%."
+   ]
+  }
+ ],
+ "close": [
+  "Riassumendo, senza scegliere al posto tuo. Se vuoi solo comprare, la scala va da <a href=\"#p-A6-75-1\">A6,75-1</a> (6,8%, caso peggiore −0,4%) a <a href=\"#p-A8-00-1\">A8,00-1</a> (8,0%, −2,2%), passando per <a href=\"#p-A7-00-1\">A7,00-1</a> e <a href=\"#p-A7-50-1\">A7,50-1</a>. In tutti il primo acquisto è il trend following, poi l'oro fino al 10%. Sopra il 7,5% non serve vendere nulla per stare alla pari con il menu completo.",
+  "Nel menu completo i punti più convincenti della frontiera sono <a href=\"#p-6-00-2\">6,00-2</a> (il più diversificato), <a href=\"#p-6-50-2\">6,50-2</a> (value più momentum, cinque posizioni), <a href=\"#p-7-00-3\">7,00-3</a>, che batte le alternative sia per rischio sia per fonti, e <a href=\"#p-7-50-2\">7,50-2</a>, il più vicino al portafoglio di oggi. Sopra l'8% la frontiera si accorcia e i punteggi scendono: il rendimento in più dipende sempre più da value e momentum e dal campione 1999–2026.",
+  "Sull'oro: limitarlo al 10% è costato 0,4–1,1 punti di caso peggiore rispetto al 15% del primo menu, e scendere al 5% ne costa altri 0,6–1,3. Se l'oro rendesse solo l'inflazione, i portafogli con il 10% perderebbero 0,6–0,8 punti ma resterebbero davanti a quelli con il 5% in 11 fasce su 11: la sua utilità nelle crisi regge anche senza la corsa del campione. A parità di rendimento e rischio, il punteggio ora preferisce chi ne ha meno.",
+  "Quello che l'analisi non può dire è quale scenario dominerà i prossimi anni, se una frenata legata all'AI o un'inflazione che non scende. Il punteggio misura quanto un portafoglio è preparato a entrambi, non quale vincerà."
+ ],
+ "disclaimer": "Non sono un consulente finanziario abilitato, e questa non è una raccomandazione personalizzata: è l'uscita del tuo motore di simulazione più un'analisi ragionata. Le simulazioni ricampionano un solo periodo storico (1999–2026, 330 mesi), in euro, senza tasse né costi di ribilanciamento. I giudizi qualitativi sono opinioni esplicite, aggiornate a fine novembre 2026, da discutere prima di usarli.",
+ "sources": [
+  [
+   "Bloomberg, «Tech Selloff Rolls On as AI Worries Lift Bonds», 24 novembre 2026",
+   "https://www.bloomberg.com/news/articles/2026-11-24/asian-stocks-to-slide-as-ai-trade-doubts-resurface-markets-wrap"
+  ],
+  [
+   "CNN, «AI stocks bounce back after $2.5 trillion wipeout», 5 novembre 2026",
+   "https://www.cnn.com/2026/11/05/markets/asian-markets-us-rout-ai-investment-intl-hnk"
+  ],
+  [
+   "Breitbart, S&P 500 e Dow in correzione, 20 novembre 2026",
+   "https://www.breitbart.com/economy/2026/11/20/stocks-plunge-as-ai-selloff-pushes-sp-500-and-dow-into-correction/"
+  ],
+  [
+   "MSCI, scheda MSCI World Momentum, fine ottobre 2026",
+   "https://www.msci.com/documents/10199/904e031c-94e4-4dbc-a314-7c373446dffa"
+  ],
+  [
+   "Trading Economics, «Bund Yields Hit Multi-Week High», novembre 2026",
+   "https://tradingeconomics.com/germany/government-bond-yield/news/601553"
+  ]
+ ],
+ "footer1": "Generato il 26 novembre 2026 · ricerche menu_p1_2026_11b_frontiera, _acquisti e _oro5 del motore bootstrap (results/bands/)",
+ "footer2": "Numeri: block bootstrap a 12 mesi, 50.000 decenni per portafoglio, seed finale diverso da quello della ricerca, stesse simulazioni per tutte e tre le ricerche. Punteggio: regole esplicite su giudizi per asset, riportati nella tabella.",
+ "asset_why": {
+  "SP5A": "Il mercato più profondo e redditizio, ma anche il più caro: dopo la correzione resta sopra le medie storiche, e circa due quinti dell'indice dipendono dalle mega-cap legate all'AI. Cambio dollaro pieno.",
+  "WRDA": "Il portafoglio di mercato dei Paesi sviluppati: premio azionario pulito, ma per circa il 70% è America, quindi eredita valutazioni e concentrazione dell'S&P 500.",
+  "WEBN": "Il World più un 10% di emergenti: è il riferimento neutrale della teoria (il portafoglio di mercato del CAPM). Stessa dipendenza dalle mega-cap USA, un po' diluita.",
+  "MWEQ": "Le stesse aziende del World, ognuna con lo stesso peso: toglie la concentrazione sulle mega-cap e aggiunge un'inclinazione verso titoli più piccoli e ciclici, a multipli più bassi.",
+  "EXUS": "Europa, Giappone, Regno Unito, Canada, Australia: multipli sensibilmente più bassi degli USA, più dividendi, più banche e industria, quasi niente AI. Rende meno nel campione perché il 1999–2026 ha premiato l'America.",
+  "IWMO": "Il momentum ha l'evidenza empirica più ampia tra i fattori, ma nessuna spiegazione di rischio: vive dei ritardi di reazione degli investitori. Crolla nelle inversioni; nel 2026 era carico di vincitori AI (−10% a luglio, circa −8% a ottobre).",
+  "IWVL": "Il value ha basi teoriche solide (rischio di aziende in difficoltà, pessimismo eccessivo) e regge con inflazione e tassi alti. Dopo il +35% del 2026 lo sconto si è ridotto, ma resta meno caro del mercato.",
+  "MVOL": "Sfrutta l'anomalia della bassa volatilità (chi non può usare leva strapaga i titoli rischiosi). Difensivo nelle recessioni, ma pieno di titoli simil-obbligazionari che soffrono quando i tassi salgono, come ora con la BCE.",
+  "LGAP": "Australia, Hong Kong, Singapore, Nuova Zelanda: banche, materie prime, immobiliare, dividendi alti. Diversifica e aiuta nei cicli delle materie prime, ma è un'area piccola e legata alla Cina.",
+  "PRAM": "Crescita più alta e prezzi più bassi dei Paesi sviluppati, con rischi di governance e Cina. Oggi una quota importante è semiconduttori di Taiwan e Corea: anche gli emergenti sono esposti al ciclo AI. +26% nel 2026.",
+  "XDWS": "Un solo settore (alimentari, bevande, prodotti per la casa): utili stabili e potere di prezzo, ma nessun premio proprio. Il campione parte nel 1999, quando questi titoli erano a sconto record contro la tecnologia: il backtest li favorisce.",
+  "HPRD": "Affitti indicizzati e protezione dall'inflazione nel lungo periodo, ma molto sensibile ai tassi (2022) e con leva. Quota ancora a sconto sul valore degli immobili; i rialzi BCE in corso pesano.",
+  "GOVH": "Rende circa il suo rendimento a scadenza coperto in euro, oggi stimabile attorno al 3%, molto più che negli anni a tassi zero. Assicura contro una recessione deflattiva (per esempio la fine del ciclo di investimenti AI), perde con l'inflazione. In Italia è tassato al 12,5% sulla quota di titoli di Stato.",
+  "GOLD": "Non produce flussi di cassa: nel lunghissimo periodo ha tenuto il passo dell'inflazione, poco più. Assicura contro crisi monetarie e geopolitiche. Il campione parte nel 1999, al minimo di vent'anni, e dopo il +96% del 2024–25 il prezzo è lontano da ogni media storica.",
+  "BTOP50": "Segue le tendenze dei futures su tassi, valute, materie prime e azioni: guadagna nelle crisi lunghe (2008, 2022), perde nelle inversioni brusche. Un secolo di evidenze lo sostiene, ma dopo i costi rende poco nei mercati tranquilli. Lo strumento reale è un replicatore con TER 0,75%."
+ }
+}

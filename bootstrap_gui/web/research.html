@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ricerca portafogli</title>
+<link rel="stylesheet" href="research.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">Ricerca <span>·</span> portafogli</div>
+    <nav class="tabs">
+      <button class="tab on" data-view="results">Risultati</button>
+      <button class="tab" data-view="runs">Ricerche</button>
+    </nav>
+    <div class="top-meta"><span class="live" id="live"></span><span id="meta">connessione…</span></div>
+  </div>
+</header>
+
+<main>
+  <!-- ═══════════════════════ RESULTS ═══════════════════════ -->
+  <section class="view on" id="view-results">
+    <h1>Tutto quello che abbiamo trovato, misurato allo stesso modo</h1>
+    <p class="lede" id="results-lede">
+      Ogni portafoglio prodotto dalle ricerche, dalle fasce di rendimento e dalla libreria è registrato una volta sola
+      e poi verificato con lo stesso protocollo: stesso seed, stesse estrazioni, stessi dati. Per questo i punti
+      qui sotto si possono confrontare tra loro.
+    </p>
+    <div class="tiles" id="tiles"></div>
+    <div class="warnbox hidden" id="stale-box"></div>
+
+    <div class="controls" id="controls">
+      <label class="ctl"><span>Asse orizzontale</span><select id="ax-x"></select></label>
+      <label class="ctl"><span>Asse verticale</span><select id="ax-y"></select></label>
+      <div class="ctl"><span>Altri obiettivi della frontiera</span>
+        <div class="chips" id="extra-obj"></div></div>
+      <div class="ctl"><span>Filtri</span><div class="chips" id="filters"></div></div>
+      <div class="ctl"><span>Equivalenti, avversione al rischio</span><div class="chips" id="gammas"></div></div>
+      <div class="ctl"><span>Mostra</span><div class="chips">
+        <button class="chip" id="only-starred">★ solo preferiti</button></div></div>
+    </div>
+
+    <div class="split">
+      <div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Frontiera di Pareto</h3>
+            <span class="sub" id="frontier-sub"></span>
+          </div>
+          <div class="legend" id="frontier-legend"></div>
+          <div class="chart" id="frontier"></div>
+        </div>
+      </div>
+      <aside class="card detail" id="detail"><div class="empty">Clicca un punto o una riga per i dettagli.</div></aside>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2>Classifica</h2>
+        <span class="sub" id="lb-sub"></span>
+      </div>
+      <div class="card tablewrap"><table class="lb" id="lb"></table></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ RUNS ═══════════════════════ -->
+  <section class="view" id="view-runs">
+    <div class="runs-layout">
+      <div class="runlist" id="runlist"></div>
+      <div id="run"><div class="empty">Nessuna ricerca selezionata.</div></div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script src="charts.js"></script>
+<script src="research.js"></script>
+</body>
+</html>

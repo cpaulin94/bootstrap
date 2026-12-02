@@ -37,6 +37,29 @@ uv run pytest           # engine + lifecycle test suite
   cause tk/ttk visual inconsistency).
 - `gui.py` — the three legacy sections + `BootstrapApp` (the window shell,
   nav, status bar, lazy per-tab construction).
+- Research bot: `engine/worlds.py` (alternative evaluation worlds),
+  `engine/objective.py` (vectorised-over-portfolios evaluator, CRRA certainty
+  equivalent, robust score), `engine/optimize.py` (single-objective
+  evolutionary search), `engine/validate.py` (baselines, equivalence set,
+  CSCV/PBO, switching cost), `engine/research.py` (worker function; it lives in
+  the engine so 'spawn' workers can import it), `scripts/research.py` (CLI,
+  SQLite persistence, report). Rationale and measurements: `PLAN_RESEARCH_BOT.md`.
+  `engine/bands.py` + `scripts/band_search.py`: several different minimum-risk
+  portfolios per return band. Band edges are compared at FINAL fidelity; the
+  search shifts them by `level_offset` (common-random-numbers level noise).
+- Research panel (GUI tab 5): `engine/ledger.py` (the results ledger
+  `results/ledger.json`: every portfolio ever found, plus ONE common
+  verification protocol), `engine/runinfo.py` (reads run directories back for
+  the viewer: heartbeat, convergence curve, data window, worlds, regimes),
+  `bootstrap_gui/research_service.py` (Tk-free JSON API),
+  `bootstrap_gui/research_server.py` (localhost server),
+  `bootstrap_gui/web/` (the dashboard: Pareto frontier, leaderboard, anatomy
+  of each search), `bootstrap_gui/research_runs.py` (start/stop/resume runs as
+  detached processes), `bootstrap_gui/sections/research.py` (the Tk tab),
+  `scripts/ledger.py` (same things headless: `harvest`, `verify`, `top`, `serve`).
+- `data/README.md` — provenance and currency of every series.
+  `scripts/update_data.py` fetches the months after the hand-made exports (ECB, MSCI, justETF)
+  into `data/raw_update/` and re-runs `scripts/preprocess.py`.
 - `tests/` — one file per `engine/` module. `test_lifecycle.py` is the
   most important: every test there is a closed-form check with a hand-computed
   expected value, not just a "does it run" smoke test.
@@ -99,6 +122,33 @@ uv run pytest           # engine + lifecycle test suite
   lands in the already-open tab (zoom preserved via `uirevision`) instead
   of needing a manual reload. `fig.write_html` is only the fallback for
   when the local click server couldn't bind a port.
+- **Every series in `data/standard/` is EUR.** `TER_table.csv`'s `CURRENCY`
+  column records the RAW source currency; `scripts/preprocess.py` converts USD
+  sources with `data/fx/EURUSD.csv`. XDWS (msci.com exports are USD) and
+  BTOP50 used to sit unconverted in the EUR matrix, which gave them the wrong
+  crisis behaviour. Check the currency of any new source.
+- **Research bot: choose on expected score, not win probability.** Candidates
+  are compared on their MEAN robust score across resampled histories, and the
+  equivalents are those within an explicit `--tolerance`. A
+  P(beats-the-best) threshold was tried first: it let a volatile 52%-gold
+  portfolio through as "equivalent" because it wins in a few histories.
+  Finalists are always re-scored with a fresh seed (`final_seed !=
+  screen_seed`, enforced) so a long search cannot overfit one draw.
+- **The leaderboard only compares verified numbers from ONE ledger key.**
+  Each run scores with its own seeds/worlds/data, so run scores are never put
+  on one chart. The ledger re-measures every portfolio under its `Protocol`
+  (fixed seed, common random numbers), keyed by `(protocol, data hash)`.
+  `evaluate`'s draws do not depend on how many portfolios are scored, so a
+  portfolio verified later gets bit-for-bit the numbers it would have had in
+  the first batch (`test_measure_is_identical_alone_or_in_a_batch`). New data
+  or a new protocol make a new key: old measurements are kept, marked stale,
+  never mixed. Nothing is deleted from the ledger.
+- **Runs are processes, not GUI threads.** `scripts/research.py` and
+  `scripts/band_search.py` write `status.json` (pid, state, progress); the GUI
+  starts them detached (`start_new_session`), finds them again after a
+  restart, and stops them with SIGINT to the process group (= Ctrl-C, the
+  final report is still written). Running research runs are not harvested:
+  their bagged portfolio is still moving.
 - Numbers formatted for the UI go through `bootstrap_gui/fmt.py`
   (`money`, `pct`, `ratio`) — don't hand-roll `f"{x:.1%}"` in a new call site.
 

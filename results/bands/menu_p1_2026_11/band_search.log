@@ -1,0 +1,4 @@
+11:43:59 [BANDS] universe=['BTOP50', 'EXUS', 'GOLD', 'GOVH', 'HPRD', 'IWMO', 'IWVL', 'LGAP', 'MVOL', 'MWEQ', 'PRAM', 'SP5A', 'WEBN', 'WRDA', 'XDWS'] window=(1999, 1)→(2026, 6) (330 months) bands=[(0.06, 0.065), (0.065, 0.07), (0.07, 0.075), (0.075, 0.08), (0.08, 0.085), (0.085, 0.09)] per_band=6 risk=p1 caps=['GOLD=0.15', 'BTOP50=0.15']
+11:44:03 [BANDS] screening-vs-final level offset: -0.023pp (bands shifted by it while searching)
+12:16:45 [BANDS] 36 proposals in 1962s; final measurements...
+12:16:53 [BANDS] done in 1970s → /Users/cpaulin94/Desktop/Personale/source_pers/bootstrap/results/bands/menu_p1_2026_11/report.md
