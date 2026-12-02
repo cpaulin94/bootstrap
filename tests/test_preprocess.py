@@ -76,7 +76,36 @@ def test_standard_xdws_is_the_eur_conversion_of_the_raw_index():
     with open(os.path.join(cfg.STANDARD_DIR, "XDWS.csv"), newline="") as f:
         for row in csv.DictReader(f):
             d = row["month_year"]
-            assert float(row["price_eur"]) == pytest.approx(raw[d] / fx[d], rel=1e-6)
+            if d in raw:                   # later months come from raw_update/ (tested below)
+                assert float(row["price_eur"]) == pytest.approx(raw[d] / fx[d], rel=1e-6)
+
+
+def test_load_update_converts_and_grosses_up_only_etf_prices(tmp_path, monkeypatch):
+    monkeypatch.setattr(cfg, "RAW_UPDATE_DIR", str(tmp_path))
+    (tmp_path / "I.csv").write_text("month,price,currency,net_of_ter\n2026-08,100,USD,0\n2026-09,110,USD,0\n")
+    (tmp_path / "E.csv").write_text("month,price,currency,net_of_ter\n2026-08,20,EUR,1\n2026-09,21,EUR,1\n")
+    rows, gross, _ = pp._load_update("I", 0.25, {"08/2026": 1.25, "09/2026": 1.10})
+    np.testing.assert_allclose([p for _, p in rows], [80.0, 100.0])
+    assert gross == 0.0                                   # an index level: no fund fee inside
+    rows, gross, _ = pp._load_update("E", 0.25, {})
+    assert rows == [("08/2026", 20.0), ("09/2026", 21.0)] and gross == 0.25
+    assert pp._load_update("missing", 0.25, {}) is None
+
+
+def test_standard_xdws_after_the_raw_export_follows_the_update():
+    """Months after raw_msci/XDWS.xlsx are chained from raw_update/XDWS.csv (MSCI USD Net)."""
+    path = os.path.join(cfg.RAW_UPDATE_DIR, "XDWS.csv")
+    if not os.path.exists(path):
+        pytest.skip("no raw_update/XDWS.csv")
+    raw = dict(pp._parse_msci_xlsx(os.path.join(cfg.RAW_MSCI_DIR, "XDWS.xlsx"))[0])
+    upd, _, _ = pp._load_update("XDWS", 0.25, pp._load_fx(cfg.FX_FILE))
+    upd = dict(upd)
+    with open(os.path.join(cfg.STANDARD_DIR, "XDWS.csv"), newline="") as f:
+        std = [(r["month_year"], float(r["price_eur"])) for r in csv.DictReader(f)]
+    later = [(a, b) for a, b in zip(std, std[1:]) if b[0] not in raw]
+    assert later
+    for (d0, p0), (d1, p1) in later:
+        assert p1 / p0 == pytest.approx(upd[d1] / upd[d0], rel=1e-7)   # standard/ keeps 6 decimals
 
 
 def test_etf_extension_chains_returns_and_grosses_up_ter(tmp_path):

@@ -36,8 +36,8 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from engine import config as cfg
-from engine.bands import BandSearchSpec, finalize, level_offset, run_band, turnover
-from engine.metrics import effective_n_types
+from engine.bands import BandSearchSpec, buy_only_floor, finalize, level_offset, run_band_indexed, turnover
+from engine.metrics import effective_n_sources, effective_n_types
 from engine.data import _load_and_filter, align_on_common_dates, load_type_map, preload_returns
 from engine.objective import EvalSpec
 from engine.runinfo import write_status
@@ -54,6 +54,11 @@ def parse_args(argv=None):
     a("--name", default="default")
     a("--space", default=cfg.SEARCH_CSV)
     a("--cap", action="append", default=[], metavar="TICKER=MAX")
+    a("--floor", action="append", default=[], metavar="TICKER=MIN",
+      help="minimum weight for one asset (raises its lower bound in the search space)")
+    a("--buy-only", type=float, default=None, metavar="K",
+      help="only portfolios reachable from --current WITHOUT selling, when new money = K x its "
+           "value: every current holding keeps at least current_weight / (1 + K)")
     a("--drop", nargs="*", default=[])
     a("--band-min", type=float, default=0.06)
     a("--band-max", type=float, default=0.09)
@@ -61,7 +66,14 @@ def parse_args(argv=None):
     a("--per-band", type=int, default=6)
     a("--min-turnover", type=float, default=0.30,
       help="minimum share of the portfolio that must differ between proposals of a band")
-    a("--risk", choices=["max_dd", "p5"], default="max_dd")
+    a("--risk", choices=["max_dd", "p5", "p1"], default="max_dd")
+    a("--frontier", default=None, metavar="MEASURE=L1,L2,...",
+      help="Pareto frontier risk vs diversification in every band instead of --per-band "
+           "alternatives: the least risky portfolio with no floor, then with MEASURE >= each level. "
+           "MEASURE is a --diversity measure name (e.g. fonti) or 'tipi' (effective asset types)")
+    a("--diversity", default=None, metavar="FILE.json",
+      help="fundamental diversification tie-breakers (e.g. data/diversity_sources.json): at equal "
+           "risk, prefer portfolios spread over more return sources / economic regimes")
     a("--horizon", type=int, default=cfg.HORIZON_YEARS)
     a("--block", type=int, default=12)
     a("--n-sim", type=int, default=50_000,
@@ -77,6 +89,17 @@ def parse_args(argv=None):
     a("--save-to-library", action="store_true",
       help="also add every proposal to .portfolio_library.json as band_<lo>_<rank>")
     return p.parse_args(argv)
+
+
+def diversity_matrix(measure: dict, tickers: list[str], R: np.ndarray) -> np.ndarray:
+    """(A, S) loadings of one --diversity measure, in *tickers* order: rows scaled by each
+    asset's annualised volatility if ``vol_weighted``, negatives dropped if ``positive_only``."""
+    L = np.array([measure["loadings"][t] for t in tickers], dtype=float)
+    if measure.get("positive_only"):
+        L = np.maximum(L, 0.0)
+    if measure.get("vol_weighted"):
+        L = L * (R.std(axis=0, ddof=0) * np.sqrt(12.0))[:, None]
+    return L
 
 
 def _fmt(w, tickers, min_w=0.01):
@@ -103,6 +126,12 @@ def main(argv=None):
         if not m:
             raise SystemExit(f"--cap {c}: not in the search space")
         m[0]["hi"] = float(v)
+    for c in args.floor:
+        t, _, v = c.partition("=")
+        m = [s for s in space if s["ticker"] == t.strip().upper()]
+        if not m:
+            raise SystemExit(f"--floor {c}: not in the search space")
+        m[0]["lo"] = max(m[0]["lo"], float(v))
     tickers, R = preload_returns([s["ticker"] for s in space])
     _, months = align_on_common_dates({t: _load_and_filter(t, True, None, None) for t in tickers}, tickers)
     lo = np.array([s["lo"] for s in space])
@@ -117,14 +146,40 @@ def main(argv=None):
     current = library.get(args.current) if args.current else None
     if args.current and current is None:
         raise SystemExit(f"--current {args.current!r} not in the library (or outside the universe)")
+    if args.buy_only is not None:
+        if current is None:
+            raise SystemExit("--buy-only needs --current")
+        for s, f in zip(space, buy_only_floor(current, args.buy_only)):
+            s["lo"] = max(s["lo"], float(f))
+        lo = np.array([s["lo"] for s in space])
+    if np.any(lo > hi + 1e-12) or lo.sum() > 1.0 + 1e-9:
+        raise SystemExit(f"infeasible bounds: lo={lo.round(4).tolist()} hi={hi.round(4).tolist()}")
     feasible_lib = np.array([w for w in library.values()
                              if np.all(w >= lo - 1e-9) and np.all(w <= hi + 1e-9)])
 
     worlds = {w.name: w for w in build_worlds(R, tickers, args.block, types=load_type_map(),
                                               include=("hist", "shrunk"))}
     spec = EvalSpec(gammas=(3.0,), n_sim=args.n_sim, horizon_years=args.horizon, block=args.block)
+    diversity, div_spec = (), None
+    if args.diversity:
+        div_spec = json.load(open(args.diversity, encoding="utf-8"))
+        diversity = tuple((diversity_matrix(m, tickers, R), float(m["weight"])) for m in div_spec["measures"])
+    frontier = None
+    if args.frontier:
+        fname, _, flev = args.frontier.partition("=")
+        levels = sorted(float(x) for x in flev.split(",") if x.strip())
+        if fname == "tipi":
+            types = load_type_map()
+            cols = sorted({types.get(t, "UNKNOWN") for t in tickers})
+            fL = np.array([[1.0 if types.get(t, "UNKNOWN") == c else 0.0 for c in cols] for t in tickers])
+        else:
+            if not div_spec or fname not in [m["name"] for m in div_spec["measures"]]:
+                raise SystemExit(f"--frontier {fname}: not a measure of --diversity (or 'tipi')")
+            fL = dict(zip([m["name"] for m in div_spec["measures"]], [L for L, _ in diversity]))[fname]
+        frontier = (fL, levels)
     search = BandSearchSpec(population=args.population, generations=args.generations,
-                            per_band=args.per_band, min_turnover=args.min_turnover, risk=args.risk)
+                            per_band=args.per_band, min_turnover=args.min_turnover, risk=args.risk,
+                            diversity=diversity)
     edges = np.round(np.arange(args.band_min, args.band_max + 1e-9, args.band_step), 6)
     bands = [(float(a), float(b)) for a, b in zip(edges[:-1], edges[1:])]
     window = [f"{months[0][0]}-{months[0][1]:02d}", f"{months[-1][0]}-{months[-1][1]:02d}"]
@@ -135,11 +190,16 @@ def main(argv=None):
                    "n_sim": args.n_sim, "n_sim_final": args.n_sim_final,
                    "population": args.population, "generations": args.generations,
                    "resampled": args.resampled, "history_block": args.history_block,
-                   "current": args.current, "seed": args.seed}, f, indent=1)
+                   "current": args.current, "seed": args.seed, "buy_only": args.buy_only,
+                   "floors": args.floor, "caps": args.cap, "diversity": div_spec,
+                   "frontier": args.frontier}, f, indent=1)
     write_status(out_dir, kind="bands", name=args.name, pid=os.getpid(), state="running",
                  status="ricerca nelle fasce", started=time.time(), bands_total=len(bands))
     log.info("[BANDS] universe=%s window=%s→%s (%d months) bands=%s per_band=%d risk=%s caps=%s",
              tickers, months[0], months[-1], len(months), bands, args.per_band, args.risk, args.cap)
+    if np.any(lo > 0):
+        log.info("[BANDS] floors: %s (buy-only K=%s)",
+                 ", ".join(f"{t}≥{x:.2%}" for t, x in zip(tickers, lo) if x > 0), args.buy_only)
 
     final_spec = EvalSpec(gammas=(3.0,), n_sim=args.n_sim_final, horizon_years=args.horizon,
                           block=args.block)
@@ -150,18 +210,26 @@ def main(argv=None):
              offset * 100)
 
     t0 = time.time()
-    jobs = [dict(space=space, world=worlds["hist"], spec=spec,
+    progress = os.path.join(out_dir, "progress.jsonl")      # one line per proposal found (see run_band)
+    open(progress, "w").close()
+    jobs = [dict(index=i, space=space, world=worlds["hist"], spec=spec,
                  band=(b[0] - offset, b[1] - offset), search=search,
-                 rng_seed=args.seed * 1000 + i, seed=screen_seed, extra=feasible_lib)
+                 rng_seed=args.seed * 1000 + i, seed=screen_seed, extra=feasible_lib, progress=progress,
+                 frontier=frontier)
             for i, b in enumerate(bands)]
     n_workers = min(len(jobs), cpu_count() if args.workers == -1 else max(1, args.workers))
+    per_band_max = len(frontier[1]) + 1 if frontier else args.per_band
+    write_status(out_dir, workers=n_workers, proposals_total=len(bands) * per_band_max, bands_done=0)
     results = [None] * len(jobs)
     try:
         with Pool(n_workers) as pool:
-            for i, res in enumerate(pool.imap(run_band, jobs)):
+            # high-return bands are the slowest (feasible portfolios are rare there, so they
+            # retry): start them first, so that with fewer workers than bands they are not
+            # left running alone at the end. Each band's rng seed depends only on its index.
+            for done, (i, res) in enumerate(pool.imap_unordered(run_band_indexed, jobs[::-1]), 1):
                 results[i] = res
-                write_status(out_dir, bands_done=i + 1,
-                             status=f"fasce completate: {i + 1}/{len(jobs)}")
+                write_status(out_dir, bands_done=done,
+                             status=f"fasce completate: {done}/{len(jobs)}")
     except KeyboardInterrupt:
         write_status(out_dir, state="finished", status="interrotto (Ctrl-C)", ended=time.time())
         raise
@@ -179,20 +247,30 @@ def main(argv=None):
                  for b in range(args.resampled)]
     fm = finalize(W, worlds, final_spec, final_seed, resampled)
     ent = np.array([effective_n_types(w, tickers) for w in W])
+    div_cols = {f"div_{m['name']}": effective_n_sources(W, L)
+                for m, (L, _) in zip(div_spec["measures"], diversity)} if div_spec else {}
 
     # ── report ────────────────────────────────────────────────────────────
     L = ["# Proposte per fascia di rendimento\n",
          f"_Generato {time.strftime('%Y-%m-%d %H:%M')} · run `{args.name}`_\n",
          "## Impostazioni\n",
-         f"- Universo: {', '.join(f'{t}≤{h:.0%}' for t, h in zip(tickers, hi))}",
+         f"- Universo: {', '.join((f'{t} {l:.1%}–{h:.0%}' if l > 0 else f'{t}≤{h:.0%}') for t, l, h in zip(tickers, lo, hi))}"
+         + (f" (pesi minimi: raggiungibile da `{args.current}` senza vendere con nuova liquidità pari a "
+            f"{args.buy_only:g}× il suo valore)" if args.buy_only is not None else ""),
          f"- Finestra storica: {months[0][0]}-{months[0][1]:02d} → {months[-1][0]}-{months[-1][1]:02d} ({len(months)} mesi)",
          f"- Rendimento = CAGR **mediano** a {args.horizon} anni nella simulazione sulla storia reale "
          f"(block bootstrap {args.block} mesi). Rischio minimizzato: "
-         + ("**drawdown massimo nel 2% peggiore**" if args.risk == "max_dd" else "**rendimento del 5% peggiore**"),
+         + {"max_dd": "**drawdown massimo nel 2% peggiore**", "p5": "**rendimento del 5% peggiore**",
+            "p1": "**CAGR a 10 anni dell'1% peggiore** (massimizzato)"}[args.risk],
          f"- Proposte nella stessa fascia distanti almeno **{args.min_turnover:.0%}** "
-         "(quota di portafoglio da spostare per passare dall'una all'altra)\n",
+         "(quota di portafoglio da spostare per passare dall'una all'altra)"
+         + ("" if not div_spec else
+            "\n- A parità di rischio, preferenza per la diversificazione sui fondamentali (`"
+            + os.path.basename(args.diversity) + "`): "
+            + "; ".join(f"{m['label']} (−{m['weight'] * 100:g} punti di rischio per ogni unità effettiva in più)"
+                        for m in div_spec["measures"])) + "\n",
          "## Come leggere le colonne\n",
-         f"- **mediano / 5% peggiore / drawdown**: storia reale, {args.n_sim_final:,} simulazioni per "
+         f"- **mediano / 1% peggiore / 5% peggiore / drawdown**: storia reale, {args.n_sim_final:,} simulazioni per "
          "portafoglio con un seed nuovo, drawdown mese per mese. Anche la ricerca usa "
          f"{args.n_sim:,} simulazioni per ogni candidato.",
          "- **tipi eff.**: numero effettivo di classi di asset, cioè l'esponenziale dell'entropia di "
@@ -213,13 +291,14 @@ def main(argv=None):
         rd = fm.resampled_dd[:, i]
         tv = f"{turnover(current, W[i:i + 1])[0]:.0%}" if current is not None else "–"
         shr = f"{fm.shrunk_p50[i]:.1%}" if fm.shrunk_p50 is not None else "–"
-        return (f"| {label} | **{ent[i]:.2f}** | {_fmt(W[i], tickers)} | **{fm.ret_p50[i]:.2%}** | {fm.ret_p5[i]:+.1%} | "
+        return (f"| {label} | **{ent[i]:.2f}** | {_fmt(W[i], tickers)} | **{fm.ret_p50[i]:.2%}** | "
+                f"**{fm.ret_p1[i]:+.2%}** | {fm.ret_p5[i]:+.1%} | "
                 f"**{fm.max_dd[i]:.0%}** | {shr} | {np.median(rp):.1%} [{np.percentile(rp, 10):.1%}–"
                 f"{np.percentile(rp, 90):.1%}] | {np.median(rd):.0%} | {tv} |")
 
-    hdr = ("| #R | tipi eff. | portafoglio | mediano | 5% peggiore | drawdown 2% peggiore | mediano se medie neutre | "
-           "storie alt.: mediano [10–90%] | storie alt.: drawdown | da attuale |")
-    sep = "|---|---|---|---|---|---|---|---|---|---|"
+    hdr = ("| #R | tipi eff. | portafoglio | mediano | 1% peggiore | 5% peggiore | drawdown 2% peggiore | "
+           "mediano se medie neutre | storie alt.: mediano [10–90%] | storie alt.: drawdown | da attuale |")
+    sep = "|---|---|---|---|---|---|---|---|---|---|---|"
     ic = len(props)
     if current is not None:
         L += [f"## Portafoglio attuale: {args.current}\n", hdr, sep, row(ic, "attuale"), ""]
@@ -232,7 +311,8 @@ def main(argv=None):
         L += [hdr, sep]
         for i in sorted(idx, key=lambda i: -ent[i]):
             flag = "" if band[0] - 0.0015 <= fm.ret_p50[i] < band[1] + 0.0015 else " ⚠"
-            L.append(row(i, f"{props[i].rank}{flag}"))
+            lev = "" if props[i].level is None else f" (≥{props[i].level:g})"
+            L.append(row(i, f"{props[i].rank}{lev}{flag}"))
         if len(idx) > 1:
             d = [turnover(W[a], W[b:b + 1])[0] for n, a in enumerate(idx) for b in idx[n + 1:]]
             L.append(f"\n_Distanza minima tra le proposte: {min(d):.0%}. "
@@ -254,12 +334,20 @@ def main(argv=None):
         f.write("\n".join(L) + "\n")
     with open(os.path.join(out_dir, "proposals.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["band_lo", "band_hi", "rank"] + tickers +
-                   ["eff_n_types", "ret_p50", "ret_p5", "max_dd_p2_monthly", "shrunk_p50"])
+        w.writerow(["band_lo", "band_hi", "rank", "level"] + tickers +
+                   ["eff_n_types", "ret_p50", "ret_p1", "ret_p5", "max_dd_p2_monthly", "shrunk_p50",
+                    "shrunk_p1", "resampled_p50_med", "resampled_p1_med", "resampled_p1_p10"] + list(div_cols))
         for i, p in enumerate(props):
-            w.writerow([p.band[0], p.band[1], p.rank] + [round(x, 4) for x in W[i]] +
-                       [round(ent[i], 3), round(fm.ret_p50[i], 5), round(fm.ret_p5[i], 5), round(fm.max_dd[i], 5),
-                        round(fm.shrunk_p50[i], 5) if fm.shrunk_p50 is not None else ""])
+            w.writerow([p.band[0], p.band[1], p.rank, "" if p.level is None else p.level]
+                       + [round(x, 6) for x in W[i]] +
+                       [round(ent[i], 3), round(fm.ret_p50[i], 5), round(fm.ret_p1[i], 5), round(fm.ret_p5[i], 5),
+                        round(fm.max_dd[i], 5),
+                        round(fm.shrunk_p50[i], 5) if fm.shrunk_p50 is not None else "",
+                        round(fm.shrunk_p1[i], 5) if fm.shrunk_p1 is not None else "",
+                        round(float(np.median(fm.resampled_p50[:, i])), 5),
+                        round(float(np.median(fm.resampled_p1[:, i])), 5),
+                        round(float(np.percentile(fm.resampled_p1[:, i], 10)), 5)]
+                       + [round(float(v[i]), 3) for v in div_cols.values()])
     if args.save_to_library:
         lib = json.load(open(LIBRARY_FILE, encoding="utf-8"))
         for i, p in enumerate(props):

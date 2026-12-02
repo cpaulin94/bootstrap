@@ -34,6 +34,30 @@ chained onto the main source's last level (`scripts/preprocess.py`: `_load_exten
 `raw_curvo/IWVL.csv` was replaced by a newer Curvo export of the same index (identical over the
 overlap, 6 more months).
 
+## Automatic updates — `raw_update/`
+`scripts/update_data.py` downloads everything after the hand-made exports above, without touching
+them: it appends the ECB month-ends to `fx/EURUSD.csv` and writes `raw_update/<TICKER>.csv`
+(`month,price,currency,net_of_ter`, from 2025-01 to the last COMPLETE month) plus
+`raw_update/SOURCES.json` (what, where from, when). `preprocess.py` chains these returns LAST, after
+any `raw_ext/` extension, and prints an overlap check for each series. Sources, all public:
+
+| ticker | update source | why |
+|---|---|---|
+| XDWS, PRAM, WEBN | MSCI end-of-day service, USD Net (codes 106800, 891800, 892400) | same numbers as the msci.com xlsx exports, identical to the last digit on the overlap |
+| MWEQ | justETF, Invesco MSCI World Equal Weight (IE000OEF25S1) | the index code is not in MSCI's public search |
+| IWVL, IWMO | justETF, the iShares ETFs (IE00BP3QZB59, IE00BP3QZ825) | the held funds |
+| EXUS, GOLD, GOVH, HPRD, LGAP, MVOL, WRDA, SP5A | justETF, the same ISINs as `raw_ext/` | same source as the extension |
+| BTOP50 | justETF, **iMGP DBi Managed Futures R EUR (LU2951555403), the held fund** | BarclayHedge refuses automated downloads (HTTP 403) |
+
+Overlap checks of the first run (2 Dec 2026, data to 2026-11), monthly returns: corr ≥ 0.998 and
+tracking error ≤ 1.2%/yr for every series except BTOP50. **BTOP50 → DBi:** 15 months
+(2025-04 → 2026-06), corr 0.85 with BTOP50 in EUR but only 0.62 with BTOP50 in USD, which confirms
+the unhedged EUR conversion used for the index; DBi itself earned +21.8% against +6.0% for BTOP50 in
+EUR over those months (a different replication strategy, tracking error 6%/yr), so from 07/2026 on
+the series is the fund the investor actually holds. Its TER is in its price and BTOP50's table TER is
+0, so nothing is grossed up or deducted. MSCI World Consumer Staples' +12.5% in 10/2026 was checked
+against the Xtrackers ETF's own price (+12.6%).
+
 ## HPRD after April 2023 — `raw_ext/HPRD.csv`
 The Curvo HPRD export stops at 2023-04. From 2023-05 on, the series continues with the
 monthly returns of **HSBC FTSE EPRA NAREIT Developed UCITS ETF USD (Acc)** (ticker H4Z7,

@@ -24,6 +24,10 @@ Supported sources
                 ``Year;Jan;Feb;...;Dec`` grid) directly as a price series —
                 see :func:`_parse_btop50_vami`.
 
+  raw_update/ – automatic monthly updates from ``scripts/update_data.py``
+                (``month,price,currency,net_of_ter``), chained LAST, after
+                any raw_ext extension; see :func:`_load_update`.
+
   raw_ext/    – data used to EXTEND a series past the end of its main
                 source (see :func:`_load_extension` / :func:`_chain_extension`):
                 ``<TICKER>.xlsx`` = msci.com index export (gross, any currency)
@@ -285,6 +289,53 @@ def _load_extension(
     return None
 
 
+def _load_update(
+    ticker: str,
+    ter_pct: float,
+    fx: dict[str, float],
+) -> tuple[list[tuple[str, float]], float, str] | None:
+    """``raw_update/<TICKER>.csv`` (written by ``scripts/update_data.py``): ``month,price,currency,
+    net_of_ter`` month-end levels, chained after everything else. Converted to EUR here; grossed up
+    by *ter_pct* when ``net_of_ter`` is 1 (an ETF price), not when it is an index level.
+    """
+    path = os.path.join(cfg.RAW_UPDATE_DIR, ticker + ".csv")
+    if not os.path.exists(path):
+        return None
+    with open(path, newline="", encoding="utf-8") as f:
+        recs = list(csv.DictReader(f))
+    if not recs:
+        return None
+    cur = {r["currency"].strip().upper() for r in recs}
+    if len(cur) != 1:
+        raise ValueError(f"{path}: mixed currencies {cur}")
+    cur = cur.pop()
+    rows = [(f"{r['month'][5:7]}/{r['month'][0:4]}", float(r["price"])) for r in recs]
+    net = recs[0]["net_of_ter"].strip() == "1"
+    return _to_eur(rows, cur, fx), (ter_pct if net else 0.0), f"raw_update/{ticker}.csv ({cur})"
+
+
+def _overlap_check(base: list[tuple[str, float]], upd: list[tuple[str, float]], source: str) -> None:
+    """Print how closely the update's monthly returns follow the base series where both exist."""
+    b, u = dict(base), dict(upd)
+
+    def prev(d):
+        m, y = map(int, d.split("/"))
+        return f"{12 if m == 1 else m - 1:02d}/{y - 1 if m == 1 else y:04d}"
+
+    pairs = [(b[d] / b[prev(d)] - 1, u[d] / u[prev(d)] - 1)
+             for d in b if d in u and prev(d) in b and prev(d) in u]
+    if len(pairs) < 3:
+        print(f"  [CHECK] {source}: only {len(pairs)} overlapping months")
+        return
+    import statistics as st
+    x, y = zip(*pairs)
+    diff = [a - c for a, c in pairs]
+    corr = st.correlation(x, y)
+    te = st.stdev(diff) * 12 ** 0.5
+    print(f"  [CHECK] {source}: {len(pairs)} overlapping months, corr {corr:.4f}, "
+          f"tracking error {te:.2%}/yr, mean gap {st.mean(diff) * 12:+.2%}/yr")
+
+
 def _parse_btop50_vami(raw_path: str) -> list[tuple[str, float]]:
     """Parse the VAMI (price-index) table out of the BTOP50 export → list of
     (``MM/YYYY``, price), chronological, with a synthetic base row one month
@@ -438,6 +489,11 @@ def main() -> None:
                 rows = rows[:cut + 1]
             rows = _chain_extension(rows, *ext)
             label += " + extension"
+        upd = _load_update(ticker, ter_map[ticker], fx)
+        if upd is not None:
+            _overlap_check(rows, upd[0], upd[2])
+            rows = _chain_extension(rows, *upd)
+            label += " + update"
         _write_standard(ticker, rows, ter_map, cfg.STANDARD_DIR,
                         f"{label}, {cur_map[ticker]}->EUR" if cur_map[ticker] != "EUR" else label)
 

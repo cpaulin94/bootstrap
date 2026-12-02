@@ -29,16 +29,19 @@ from typing import Optional
 
 import numpy as np
 
+from engine.metrics import effective_n_sources
 from engine.objective import EvalSpec, evaluate
 from engine.search import crossover_portfolios, local_perturb_portfolios, sample_mixed_portfolios
 from engine.worlds import World
 
-RISK_MEASURES = ("max_dd", "p5")
+RISK_MEASURES = ("max_dd", "p5", "p1")
 
 # Penalty weights. Band violation is in return units (0.01 = 1pp), turnover
 # shortfall in portfolio share. Both dominate any feasible risk difference.
 _BAND_PENALTY = 50.0
 _DISTANCE_PENALTY = 2.0
+# Shortfall below a diversification floor, per effective source missing (see BandSearchSpec.floors).
+_FLOOR_PENALTY = 2.0
 
 
 @dataclass(frozen=True)
@@ -50,8 +53,14 @@ class BandSearchSpec:
     crossover_frac: float = 0.4
     per_band: int = 4
     min_turnover: float = 0.30
-    risk: str = "max_dd"          # "max_dd" (minimise) or "p5" (maximise 5th-pct return)
+    risk: str = "max_dd"          # "max_dd" (minimise), "p5" / "p1" (maximise 5th / 1st-pct return)
     retries: int = 2              # extra attempts, each with 2x the generations, before giving up
+    # Tie-breakers "at equal risk": ((loadings (A, S), weight), ...). Each lowers the objective by
+    # weight * (effective_n_sources(W, loadings) - 1), in the units of the risk measure.
+    diversity: tuple = ()
+    # Hard minimums (epsilon constraints): ((loadings (A, S), minimum), ...). A portfolio with
+    # effective_n_sources(W, loadings) < minimum is infeasible, like one outside the band.
+    floors: tuple = ()
 
 
 @dataclass
@@ -60,7 +69,8 @@ class Proposal:
     rank: int                     # 1 = least risky in its band
     weights: np.ndarray
     ret_p50: float                # screening fidelity
-    risk: float                   # max_dd (fraction) or -p5, lower is better
+    risk: float                   # max_dd (fraction), -p5 or -p1; lower is better
+    level: Optional[float] = None  # frontier search: the diversification floor it was found under
 
 
 def turnover(a: np.ndarray, b: np.ndarray) -> np.ndarray:
@@ -68,11 +78,39 @@ def turnover(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     return 0.5 * np.abs(np.atleast_2d(b) - a).sum(axis=1)
 
 
+def sales_needed(current: np.ndarray, target: np.ndarray, injection: float) -> np.ndarray:
+    """Share of the *current* portfolio that has to be sold to reach each row of
+    *target* when new money worth ``injection`` x the current value is added and
+    nothing else is sold: ``sum_i max(0, current_i - target_i * (1 + injection))``."""
+    return np.maximum(current - np.atleast_2d(target) * (1.0 + injection), 0.0).sum(axis=1)
+
+
+def buy_only_floor(current: np.ndarray, injection: float) -> np.ndarray:
+    """Smallest weights a target may give each asset to be reachable from *current*
+    WITHOUT selling, with new money worth ``injection`` x the current value:
+    ``current / (1 + injection)``. Targets at or above these floors have
+    ``sales_needed == 0``."""
+    if injection < 0:
+        raise ValueError(f"injection must be >= 0, got {injection}")
+    return np.asarray(current, dtype=float) / (1.0 + injection)
+
+
+def diversity_bonus(W: np.ndarray, diversity: tuple) -> np.ndarray:
+    """Sum over ``(loadings, weight)`` of ``weight * (effective_n_sources(W, loadings) - 1)``."""
+    W = np.atleast_2d(W)
+    bonus = np.zeros(len(W))
+    for loadings, weight in diversity:
+        bonus += weight * (effective_n_sources(W, loadings) - 1.0)
+    return bonus
+
+
 def _risk_of(ev, risk: str) -> np.ndarray:
     if risk == "max_dd":
         return ev.max_dd[0]
     if risk == "p5":
         return -ev.ret_p5[0]
+    if risk == "p1":
+        return -ev.ret_p1[0]
     raise ValueError(f"risk must be one of {RISK_MEASURES}, got {risk!r}")
 
 
@@ -85,16 +123,21 @@ def band_objective(
     previous: list[np.ndarray],
     search: BandSearchSpec,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """``(penalised cost, ret_p50, risk)`` for each row of *W*; lower cost is better."""
+    """``(penalised cost, ret_p50, risk)`` for each row of *W*; lower cost is better.
+
+    With ``search.diversity`` set, ``risk`` is the objective actually minimised:
+    the risk measure minus the diversity bonus (see :func:`diversity_bonus`)."""
     ev = evaluate(W, [world], spec, seed)
     p50 = ev.ret_p50[0]
-    risk = _risk_of(ev, search.risk)
+    risk = _risk_of(ev, search.risk) - diversity_bonus(W, search.diversity)
     lo, hi = band
     viol = np.maximum(lo - p50, 0.0) + np.maximum(p50 - hi, 0.0)
     cost = risk + _BAND_PENALTY * viol
     if previous:
         dmin = np.min(np.stack([turnover(p, W) for p in previous]), axis=0)
         cost = cost + _DISTANCE_PENALTY * np.maximum(search.min_turnover - dmin, 0.0)
+    for loadings, minimum in search.floors:
+        cost = cost + _FLOOR_PENALTY * np.maximum(minimum - effective_n_sources(W, loadings), 0.0)
     return cost, p50, risk
 
 
@@ -185,6 +228,52 @@ def search_all_bands(
     return out
 
 
+def search_frontier(
+    space: list[dict],
+    world: World,
+    spec: EvalSpec,
+    band: tuple[float, float],
+    search: BandSearchSpec,
+    loadings: np.ndarray,
+    levels: list[float],
+    rng: np.random.Generator,
+    seed: int,
+    extra: Optional[np.ndarray] = None,
+    on_found=None,
+) -> list[Proposal]:
+    """Risk / diversification Pareto frontier inside one return band (epsilon constraint).
+
+    First the least risky portfolio of the band with no floor, then, for each
+    level in increasing order, the least risky one with
+    ``effective_n_sources(W, loadings) >= level``. A level the previous point
+    already meets is skipped (that point is optimal for it too), so every
+    proposal is a distinct point of the frontier, with strictly more
+    diversification and no less risk than the one before. The first level
+    that cannot be met ends the band. ``Proposal.level`` is the floor used
+    (``None`` for the unconstrained point); ``search.floors`` is replaced.
+    """
+    out: list[Proposal] = []
+    last_div = -np.inf
+    for k, level in enumerate([None] + sorted(levels)):
+        if level is not None and last_div >= level - 1e-9:
+            continue
+        s_k = replace(search, floors=() if level is None else ((loadings, float(level)),))
+        # a floor out of reach is the normal way a band's frontier ends: one retry, not the full set
+        for attempt in range((search.retries if level is None else min(search.retries, 1)) + 1):
+            s_a = replace(s_k, generations=search.generations * 2 ** attempt)
+            w, cost, p50, risk = search_band(space, world, spec, band, [], s_a, rng, seed, extra)
+            if cost <= risk + 1e-9:
+                break
+        if cost > risk + 1e-9:
+            break
+        last_div = float(effective_n_sources(w, loadings)[0])
+        prop = Proposal(band, len(out) + 1, w, p50, risk, level)
+        out.append(prop)
+        if on_found:
+            on_found(prop)
+    return out
+
+
 @dataclass
 class FinalMetrics:
     ret_p50: np.ndarray          # (N,) real history, final fidelity
@@ -194,6 +283,9 @@ class FinalMetrics:
     shrunk_p50: Optional[np.ndarray]
     resampled_p50: np.ndarray    # (B, N)
     resampled_dd: np.ndarray     # (B, N) block resolution
+    ret_p1: Optional[np.ndarray] = None   # (N,) real history, final fidelity
+    shrunk_p1: Optional[np.ndarray] = None
+    resampled_p1: Optional[np.ndarray] = None   # (B, N)
 
 
 def finalize(
@@ -208,16 +300,18 @@ def finalize(
     W = np.atleast_2d(W)
     s3 = replace(spec, gammas=(3.0,))
     ev = evaluate(W, [worlds["hist"]], s3, seed, monthly=True)
-    shr = None
+    shr = shr1 = None
     if "shrunk" in worlds:
-        shr = evaluate(W, [worlds["shrunk"]], s3, seed + 1).ret_p50[0]
-    rp, rd = [], []
+        es = evaluate(W, [worlds["shrunk"]], s3, seed + 1)
+        shr, shr1 = es.ret_p50[0], es.ret_p1[0]
+    rp, rd, r1 = [], [], []
     for b, h in enumerate(resampled):
         e = evaluate(W, [h], s3, seed + 17 * (b + 2))
         rp.append(e.ret_p50[0])
         rd.append(e.max_dd[0])
+        r1.append(e.ret_p1[0])
     return FinalMetrics(ev.ret_p50[0], ev.ret_p5[0], ev.max_dd[0], ev.ce[0, 0], shr,
-                        np.array(rp), np.array(rd))
+                        np.array(rp), np.array(rd), ev.ret_p1[0], shr1, np.array(r1))
 
 
 def level_offset(
@@ -246,9 +340,32 @@ def level_offset(
 
 
 def run_band(job: dict) -> list[Proposal]:
-    """Multiprocessing entry point: one band, all its proposals."""
+    """Multiprocessing entry point: one band, all its proposals.
+
+    If ``job["progress"]`` is a path, one JSON line per proposal found is
+    appended to it as soon as it is found (workers have no logging set up,
+    and the parent only hears back when the whole band is done)."""
+    import json
+    import time
     import warnings
     warnings.filterwarnings("ignore")
+    path = job.get("progress")
+
+    def on_found(p: Proposal) -> None:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"band": list(p.band), "rank": p.rank, "level": p.level, "ret_p50": float(p.ret_p50),
+                                "risk": float(p.risk), "t": time.time()}) + "\n")
+
+    if job.get("frontier") is not None:
+        loadings, levels = job["frontier"]
+        return search_frontier(job["space"], job["world"], job["spec"], job["band"], job["search"],
+                               loadings, levels, np.random.default_rng(job["rng_seed"]), job["seed"],
+                               job.get("extra"), on_found=on_found if path else None)
     return search_all_bands(job["space"], job["world"], job["spec"], [job["band"]],
                             job["search"], np.random.default_rng(job["rng_seed"]),
-                            job["seed"], job.get("extra"))
+                            job["seed"], job.get("extra"), on_found=on_found if path else None)
+
+
+def run_band_indexed(job: dict) -> tuple[int, list[Proposal]]:
+    """:func:`run_band` for ``imap_unordered``: returns ``(job["index"], proposals)``."""
+    return job["index"], run_band(job)

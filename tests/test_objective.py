@@ -156,3 +156,15 @@ def test_matches_the_existing_monte_carlo_engine_exactly():
         np.testing.assert_allclose(np.percentile(np.expm1(lw[:, 0] / 10), p),
                                    m[f"annualised_return_p{p}"], atol=1e-6)
     np.testing.assert_allclose(np.percentile(dd[:, 0], 98), m["max_dd_depth_p2"], atol=1e-6)
+
+
+def test_p1_is_first_percentile_of_terminal_wealth():
+    rng = np.random.default_rng(3)
+    world = World("w", rng.normal(0.006, 0.04, (120, 2)))
+    spec = EvalSpec(gammas=(3.0,), n_sim=5000, horizon_years=2, block=12)
+    W = np.array([[1.0, 0.0], [0.4, 0.6]])
+    ev = evaluate(W, [world], spec, seed=4)
+    lw, _ = simulate_world(world, W, spec, objective.world_rng(4, 0))
+    np.testing.assert_allclose(ev.ret_p1[0], np.expm1(np.percentile(lw, 1, axis=0) / 2))
+    assert np.all(ev.ret_p1 < ev.ret_p5)
+    np.testing.assert_allclose(ev.subset([1]).ret_p1, ev.ret_p1[:, [1]])

@@ -1,0 +1,142 @@
+{
+ "fetched_at": "2026-12-02T10:55:28",
+ "start": "2025-01",
+ "last_month": "2026-11",
+ "tickers": {
+  "XDWS": {
+   "kind": "msci",
+   "id": "106800",
+   "currency": "USD",
+   "net_of_ter": false,
+   "first": "2025-01",
+   "last": "2026-11",
+   "months": 23
+  },
+  "PRAM": {
+   "kind": "msci",
+   "id": "891800",
+   "currency": "USD",
+   "net_of_ter": false,
+   "first": "2025-01",
+   "last": "2026-11",
+   "months": 23
+  },
+  "WEBN": {
+   "kind": "msci",
+   "id": "892400",
+   "currency": "USD",
+   "net_of_ter": false,
+   "first": "2025-01",
+   "last": "2026-11",
+   "months": 23
+  },
+  "MWEQ": {
+   "kind": "justetf",
+   "id": "IE000OEF25S1",
+   "currency": "EUR",
+   "net_of_ter": true,
+   "first": "2025-01",
+   "last": "2026-11",
+   "months": 23
+  },
+  "IWVL": {
+   "kind": "justetf",
+   "id": "IE00BP3QZB59",
+   "currency": "EUR",
+   "net_of_ter": true,
+   "first": "2025-01",
+   "last": "2026-11",
+   "months": 23
+  },
+  "IWMO": {
+   "kind": "justetf",
+   "id": "IE00BP3QZ825",
+   "currency": "EUR",
+   "net_of_ter": true,
+   "first": "2025-01",
+   "last": "2026-11",
+   "months": 23
+  },
+  "EXUS": {
+   "kind": "justetf",
+   "id": "IE0006WW1TQ4",
+   "currency": "EUR",
+   "net_of_ter": true,
+   "first": "2025-01",
+   "last": "2026-11",
+   "months": 23
+  },
+  "GOLD": {
+   "kind": "justetf",
+   "id": "IE00B4ND3602",
+   "currency": "EUR",
+   "net_of_ter": true,
+   "first": "2025-01",
+   "last": "2026-11",
+   "months": 23
+  },
+  "GOVH": {
+   "kind": "justetf",
+   "id": "LU1708330235",
+   "currency": "EUR",
+   "net_of_ter": true,
+   "first": "2025-01",
+   "last": "2026-11",
+   "months": 23
+  },
+  "HPRD": {
+   "kind": "justetf",
+   "id": "IE000G6GSP88",
+   "currency": "EUR",
+   "net_of_ter": true,
+   "first": "2025-01",
+   "last": "2026-11",
+   "months": 23
+  },
+  "LGAP": {
+   "kind": "justetf",
+   "id": "IE00BFXR5W90",
+   "currency": "EUR",
+   "net_of_ter": true,
+   "first": "2025-01",
+   "last": "2026-11",
+   "months": 23
+  },
+  "MVOL": {
+   "kind": "justetf",
+   "id": "IE00B8FHGS14",
+   "currency": "EUR",
+   "net_of_ter": true,
+   "first": "2025-01",
+   "last": "2026-11",
+   "months": 23
+  },
+  "WRDA": {
+   "kind": "justetf",
+   "id": "IE00BD4TXV59",
+   "currency": "EUR",
+   "net_of_ter": true,
+   "first": "2025-01",
+   "last": "2026-11",
+   "months": 23
+  },
+  "SP5A": {
+   "kind": "justetf",
+   "id": "IE00BD4TXW66",
+   "currency": "EUR",
+   "net_of_ter": true,
+   "first": "2025-08",
+   "last": "2026-11",
+   "months": 16
+  },
+  "BTOP50": {
+   "kind": "justetf",
+   "id": "LU2951555403",
+   "currency": "EUR",
+   "net_of_ter": true,
+   "first": "2025-03",
+   "last": "2026-11",
+   "months": 21
+  }
+ }
+}

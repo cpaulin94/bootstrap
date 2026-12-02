@@ -202,10 +202,12 @@ class Evaluation:
     ret_p50: np.ndarray       # (n_worlds, N)
     max_dd: np.ndarray        # (n_worlds, N) max drawdown at the (100 - dd_pct) percentile
     score: np.ndarray         # (n_gammas, N) robust, penalised
+    ret_p1: Optional[np.ndarray] = None   # (n_worlds, N) 1st-percentile annualised return
 
     def subset(self, cols) -> "Evaluation":
         return Evaluation(self.world_names, self.ce[:, :, cols], self.ret_p5[:, cols],
-                          self.ret_p50[:, cols], self.max_dd[:, cols], self.score[:, cols])
+                          self.ret_p50[:, cols], self.max_dd[:, cols], self.score[:, cols],
+                          None if self.ret_p1 is None else self.ret_p1[:, cols])
 
 
 def world_rng(seed: int, k: int) -> np.random.Generator:
@@ -231,13 +233,14 @@ def evaluate(
     W = np.atleast_2d(np.asarray(W, dtype=float))
     years = float(spec.horizon_years)
     sim = simulate_world_monthly if monthly else simulate_world
-    ce, p5, p50, mdd = [], [], [], []
+    ce, p1, p5, p50, mdd = [], [], [], [], []
     for k, w in enumerate(worlds):
         lw, dd = sim(w, W, spec, world_rng(seed, k))
         ce.append(np.stack([certainty_equivalent(lw, g, years) for g in spec.gammas]))
-        q = np.percentile(lw, [5, 50], axis=0)
-        p5.append(np.expm1(q[0] / years))
-        p50.append(np.expm1(q[1] / years))
+        q = np.percentile(lw, [1, 5, 50], axis=0)
+        p1.append(np.expm1(q[0] / years))
+        p5.append(np.expm1(q[1] / years))
+        p50.append(np.expm1(q[2] / years))
         mdd.append(np.percentile(dd, 100.0 - spec.dd_pct, axis=0))
     ce_a, mdd_a = np.stack(ce), np.stack(mdd)
     agg = ce_a.min(axis=0) if spec.aggregate == "min" else ce_a.mean(axis=0)
@@ -246,4 +249,5 @@ def evaluate(
         # points still gets a gradient toward the limit.
         excess = np.maximum(mdd_a.max(axis=0) - spec.dd_limit, 0.0)
         agg = agg - 2.0 * excess[None, :]
-    return Evaluation([w.name for w in worlds], ce_a, np.stack(p5), np.stack(p50), mdd_a, agg)
+    return Evaluation([w.name for w in worlds], ce_a, np.stack(p5), np.stack(p50), mdd_a, agg,
+                      np.stack(p1))

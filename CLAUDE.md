@@ -58,6 +58,8 @@ uv run pytest           # engine + lifecycle test suite
   detached processes), `bootstrap_gui/sections/research.py` (the Tk tab),
   `scripts/ledger.py` (same things headless: `harvest`, `verify`, `top`, `serve`).
 - `data/README.md` — provenance and currency of every series.
+  `scripts/update_data.py` fetches the months after the hand-made exports (ECB, MSCI, justETF)
+  into `data/raw_update/` and re-runs `scripts/preprocess.py`.
 - `tests/` — one file per `engine/` module. `test_lifecycle.py` is the
   most important: every test there is a closed-form check with a hand-computed
   expected value, not just a "does it run" smoke test.

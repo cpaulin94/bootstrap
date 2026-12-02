@@ -1,0 +1,17 @@
+{
+ "SP5A": "Il mercato più profondo e redditizio, ma anche il più caro: dopo la correzione resta sopra le medie storiche, e circa due quinti dell'indice dipendono dalle mega-cap legate all'AI. Cambio dollaro pieno.",
+ "WRDA": "Il portafoglio di mercato dei Paesi sviluppati: premio azionario pulito, ma per circa il 70% è America, quindi eredita valutazioni e concentrazione dell'S&P 500.",
+ "WEBN": "Il World più un 10% di emergenti: è il riferimento neutrale della teoria (il portafoglio di mercato del CAPM). Stessa dipendenza dalle mega-cap USA, un po' diluita.",
+ "MWEQ": "Le stesse aziende del World, ognuna con lo stesso peso: toglie la concentrazione sulle mega-cap e aggiunge un'inclinazione verso titoli più piccoli e ciclici, a multipli più bassi.",
+ "EXUS": "Europa, Giappone, Regno Unito, Canada, Australia: multipli sensibilmente più bassi degli USA, più dividendi, più banche e industria, quasi niente AI. Rende meno nel campione perché il 1999–2026 ha premiato l'America.",
+ "IWMO": "Il momentum ha l'evidenza empirica più ampia tra i fattori, ma nessuna spiegazione di rischio: vive dei ritardi di reazione degli investitori. Crolla nelle inversioni; nel 2026 era carico di vincitori AI (−10% a luglio, circa −8% a ottobre).",
+ "IWVL": "Il value ha basi teoriche solide (rischio di aziende in difficoltà, pessimismo eccessivo) e regge con inflazione e tassi alti. Dopo il +35% del 2026 lo sconto si è ridotto, ma resta meno caro del mercato.",
+ "MVOL": "Sfrutta l'anomalia della bassa volatilità (chi non può usare leva strapaga i titoli rischiosi). Difensivo nelle recessioni, ma pieno di titoli simil-obbligazionari che soffrono quando i tassi salgono, come ora con la BCE.",
+ "LGAP": "Australia, Hong Kong, Singapore, Nuova Zelanda: banche, materie prime, immobiliare, dividendi alti. Diversifica e aiuta nei cicli delle materie prime, ma è un'area piccola e legata alla Cina.",
+ "PRAM": "Crescita più alta e prezzi più bassi dei Paesi sviluppati, con rischi di governance e Cina. Oggi una quota importante è semiconduttori di Taiwan e Corea: anche gli emergenti sono esposti al ciclo AI. +26% nel 2026.",
+ "XDWS": "Un solo settore (alimentari, bevande, prodotti per la casa): utili stabili e potere di prezzo, ma nessun premio proprio. Il campione parte nel 1999, quando questi titoli erano a sconto record contro la tecnologia: il backtest li favorisce.",
+ "HPRD": "Affitti indicizzati e protezione dall'inflazione nel lungo periodo, ma molto sensibile ai tassi (2022) e con leva. Quota ancora a sconto sul valore degli immobili; i rialzi BCE in corso pesano.",
+ "GOVH": "Rende circa il suo rendimento a scadenza coperto in euro, oggi stimabile attorno al 3%, molto più che negli anni a tassi zero. Assicura contro una recessione deflattiva (per esempio la fine del ciclo di investimenti AI), perde con l'inflazione. In Italia è tassato al 12,5% sulla quota di titoli di Stato.",
+ "GOLD": "Non produce flussi di cassa: nel lunghissimo periodo ha tenuto il passo dell'inflazione, poco più. Assicura contro crisi monetarie e geopolitiche. Il campione parte nel 1999, al minimo di vent'anni, e dopo il +96% del 2024–25 il prezzo è lontano da ogni media storica.",
+ "BTOP50": "Segue le tendenze dei futures su tassi, valute, materie prime e azioni: guadagna nelle crisi lunghe (2008, 2022), perde nelle inversioni brusche. Un secolo di evidenze lo sostiene, ma dopo i costi rende poco nei mercati tranquilli. Lo strumento reale è un replicatore con TER 0,75%."
+}

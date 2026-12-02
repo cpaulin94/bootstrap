@@ -1,0 +1,47 @@
+{
+ "h1": "Dal 6 al 9% a gradini di un quarto di punto, con la frontiera tra rischio e diversificazione",
+ "lead": "Rispetto al menu di ieri cambiano due cose. Le fasce sono di un quarto di punto, così i rendimenti mediani salgono a gradini invece di ammassarsi sul bordo basso di ogni fascia. E in ogni fascia il motore non cerca più sei alternative qualsiasi, ma la frontiera di Pareto tra caso 1% peggiore e numero di fonti di rendimento indipendenti. Ne escono due risultati netti. Fino a circa 4,5 fonti effettive la diversificazione è quasi gratis: in più di metà delle fasce il portafoglio più diversificato è anche il meno rischioso. E comprando soltanto, con una liquidità pari a metà del portafoglio, sopra il 7,5% si arriva alla pari con il menu completo: il caso peggiore passa da −3,1% a −1,45% con un rendimento del 7,6%, o a −2,2% restando all'8%.",
+ "tier_hi": 62,
+ "tier_lo": 54,
+ "label_ids": [
+  "6.00-2",
+  "6.50-2",
+  "7.00-3",
+  "7.50-2",
+  "8.00-1",
+  "8.50-1",
+  "A6.75-1",
+  "A7.50-1",
+  "A8.00-1"
+ ],
+ "shortlist": [
+  "6.00-2",
+  "6.50-2",
+  "6.75-1",
+  "7.00-3",
+  "7.00-4",
+  "7.50-2",
+  "7.75-1",
+  "8.00-1"
+ ],
+ "shortlist_buy": [
+  "A6.75-1",
+  "A7.00-1",
+  "A7.50-1",
+  "A8.00-1"
+ ],
+ "current_note": "Rendimento mediano 7,9%, caso 1% peggiore −3,1% annuo, −40% nel 2008. Contando le classi alla vecchia maniera sembra diversificatissimo (8,5), ma le fonti di rendimento effettive sono 3,1 su 8: quasi tutto dipende dagli utili aziendali. Copre 3,2 regimi su 4, perché trend e titoli di Stato non bastano a coprire recessione e stagflazione. Premi e valutazioni sono nella media; l'oro all'8,5% costa pochi punti.",
+ "pp_intro": {
+  "6": "Titoli di Stato tra il 25 e il 30%, trend e oro quasi al massimo: il caso 1% peggiore resta intorno a zero, tra +0,4% e −0,5%, e il decennio reale peggiore non scende sotto il 3% annuo. È la zona dove la diversificazione arriva più lontano, fino a 5,3 fonti, e dove stanno i punteggi più alti.",
+  "7": "Il caso peggiore scende tra −0,4% e −2,3%, e le frontiere si accorciano: dal 7,25% in su le 5 fonti non si raggiungono più. È la zona del portafoglio attuale (7,9%, caso peggiore −3,1%) e dei portafogli raggiungibili senza vendere. A 7,75% il portafoglio meno rischioso rinuncia del tutto ai titoli di Stato e si regge su consumi di base, emergenti e momentum.",
+  "8": "Sopra l'8% i titoli di Stato quasi spariscono, value e momentum vanno al limite e il caso peggiore va da −2,0% a −3,5%. Le fonti effettive non superano 4,4 e il rendimento con medie neutre resta attorno al 5,2%, tre punti sotto il dato storico. È il gruppo con i punteggi più bassi, e all'8,75% il portafoglio della frontiera è più rischioso di quello attuale."
+ },
+ "buy_judgement": "Il risultato è netto. Le combinazioni migliori spendono la liquidità soprattutto in trend following fino al limite del 15% e in oro fino al 10%, più titoli di Stato per i rendimenti bassi e momentum o consumi di base per quelli alti. <a href=\"#p-A6-75-1\">A6,75-1</a> compra solo trend, Stato e oro e porta il caso peggiore a −0,4% con un rendimento del 6,8%. <a href=\"#p-A7-50-1\">A7,50-1</a> aggiunge consumi di base e momentum e tiene il 7,6% con −1,45%, alla pari con il miglior portafoglio del menu completo a quel rendimento. <a href=\"#p-A8-00-1\">A8,00-1</a> resta all'8% con −2,2%, due decimi dal migliore del menu. Sotto il 7,5% vendere qualcosa farebbe guadagnare circa mezzo punto di caso peggiore; sopra, quasi niente. Con i versamenti successivi il vincolo si allenta ancora.",
+ "close": [
+  "Riassumendo, senza scegliere al posto tuo. Se vuoi solo comprare, la scala va da <a href=\"#p-A6-75-1\">A6,75-1</a> (6,8%, caso peggiore −0,4%) a <a href=\"#p-A8-00-1\">A8,00-1</a> (8,0%, −2,2%), passando per <a href=\"#p-A7-00-1\">A7,00-1</a> e <a href=\"#p-A7-50-1\">A7,50-1</a>. In tutti il primo acquisto è il trend following, poi l'oro fino al 10%. Sopra il 7,5% non serve vendere nulla per stare alla pari con il menu completo.",
+  "Nel menu completo i punti più convincenti della frontiera sono <a href=\"#p-6-00-2\">6,00-2</a> (il più diversificato), <a href=\"#p-6-50-2\">6,50-2</a> (value più momentum, cinque posizioni), <a href=\"#p-7-00-3\">7,00-3</a>, che batte le alternative sia per rischio sia per fonti, e <a href=\"#p-7-50-2\">7,50-2</a>, il più vicino al portafoglio di oggi. Sopra l'8% la frontiera si accorcia e i punteggi scendono: il rendimento in più dipende sempre più da value e momentum e dal campione 1999–2026.",
+  "GOLD_CLOSE",
+  "Quello che l'analisi non può dire è quale scenario dominerà i prossimi anni, se una frenata legata all'AI o un'inflazione che non scende. Il punteggio misura quanto un portafoglio è preparato a entrambi, non quale vincerà."
+ ],
+ "frontier_judgement": "Due cose emergono. La prima: fino a circa 4,5 fonti effettive la diversificazione non costa nulla. In sette fasce su dodici il portafoglio trovato senza vincoli è battuto da uno più diversificato e meno rischioso, perché lo spazio dei portafogli quasi ottimi è ampio e il vincolo spinge la ricerca verso la parte più equilibrata. La seconda: oltre quella soglia si paga. Arrivare a 5 fonti costa da quattro a sei decimi di caso peggiore tra il 6 e il 7%, e dal 7,25% in su le 5 fonti non si raggiungono più: per rendere di più il motore deve concentrarsi su utili aziendali e fattori."
+}

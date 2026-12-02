@@ -1,0 +1,16 @@
+{
+ "_doc": "Second Nov 2026 menu: quarter-point return bands (rising medians instead of six portfolios at each band's floor) and, in every band, the Pareto frontier of tail risk (p1) vs effective return sources. Run with: uv run scripts/band_queue.py results/bands/menu_p1_2026_11b_queue.json",
+ "runs": [
+  {"name": "menu_p1_2026_11b_frontiera",
+   "args": ["--risk", "p1", "--diversity", "data/diversity_sources.json", "--frontier", "fonti=3.5,4,4.5,5",
+            "--cap", "GOLD=0.10", "--cap", "BTOP50=0.15", "--band-min", "0.06", "--band-max", "0.09", "--band-step", "0.0025",
+            "--current", "real_love_corr"]},
+  {"name": "menu_p1_2026_11b_acquisti",
+   "args": ["--risk", "p1", "--diversity", "data/diversity_sources.json", "--frontier", "fonti=4,4.5,5",
+            "--cap", "GOLD=0.10", "--cap", "BTOP50=0.15", "--buy-only", "0.5", "--current", "real_love_corr",
+            "--band-min", "0.065", "--band-max", "0.0825", "--band-step", "0.0025"]},
+  {"name": "menu_p1_2026_11b_oro5",
+   "args": ["--risk", "p1", "--diversity", "data/diversity_sources.json", "--cap", "GOLD=0.05", "--cap", "BTOP50=0.15",
+            "--band-min", "0.06", "--band-max", "0.09", "--band-step", "0.0025", "--per-band", "1", "--current", "real_love_corr"]}
+ ]
+}
