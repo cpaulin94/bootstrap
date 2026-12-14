@@ -1,0 +1,23 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Generate synthetic data
+        run: uv run python scripts/make_synthetic_data.py
+      - name: Run tests
+        env:
+          MPLBACKEND: Agg
+        run: uv run pytest -q

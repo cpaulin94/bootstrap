@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio research</title>
+<link rel="stylesheet" href="research.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">Portfolio <span>·</span> research</div>
+    <nav class="tabs">
+      <button class="tab on" data-view="results">Results</button>
+      <button class="tab" data-view="runs">Runs</button>
+    </nav>
+    <div class="top-meta"><span class="live" id="live"></span><span id="meta">connecting…</span></div>
+  </div>
+</header>
+
+<main>
+  <!-- ═══════════════════════ RESULTS ═══════════════════════ -->
+  <section class="view on" id="view-results">
+    <h1>Everything we found, measured the same way</h1>
+    <p class="lede" id="results-lede">
+      Every portfolio produced by the searches, the return bands and the library is registered once and then
+      verified under the same protocol: same seed, same draws, same data. That is what makes the points below
+      comparable with each other.
+    </p>
+    <div class="tiles" id="tiles"></div>
+    <div class="warnbox hidden" id="stale-box"></div>
+
+    <div class="controls" id="controls">
+      <label class="ctl"><span>Horizontal axis</span><select id="ax-x"></select></label>
+      <label class="ctl"><span>Vertical axis</span><select id="ax-y"></select></label>
+      <div class="ctl"><span>Other frontier objectives</span>
+        <div class="chips" id="extra-obj"></div></div>
+      <div class="ctl"><span>Filters</span><div class="chips" id="filters"></div></div>
+      <div class="ctl"><span>Equivalents, risk aversion</span><div class="chips" id="gammas"></div></div>
+      <div class="ctl"><span>Show</span><div class="chips">
+        <button class="chip" id="only-starred">★ starred only</button></div></div>
+    </div>
+
+    <div class="split">
+      <div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Pareto frontier</h3>
+            <span class="sub" id="frontier-sub"></span>
+          </div>
+          <div class="legend" id="frontier-legend"></div>
+          <div class="chart" id="frontier"></div>
+        </div>
+      </div>
+      <aside class="card detail" id="detail"><div class="empty">Click a point or a row for details.</div></aside>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2>Leaderboard</h2>
+        <span class="sub" id="lb-sub"></span>
+      </div>
+      <div class="card tablewrap"><table class="lb" id="lb"></table></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ RUNS ═══════════════════════ -->
+  <section class="view" id="view-runs">
+    <div class="runs-layout">
+      <div class="runlist" id="runlist"></div>
+      <div id="run"><div class="empty">No run selected.</div></div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script src="charts.js"></script>
+<script src="research.js"></script>
+</body>
+</html>

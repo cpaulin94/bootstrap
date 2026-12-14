@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+*.zip
+results/*.csv
+results/*.html
+results/figure.json
+results/plotly.min.js
+results/plotly.version
+token
+prompt
+
+# local data and personal state (never commit)
+data/standard/
+data/raw_*/
+data/BTOP50*
+data/*.xls*
+results/
+.portfolio_library.json
+.life_plans.json
+.ui_state.json
